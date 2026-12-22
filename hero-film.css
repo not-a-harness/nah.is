@@ -9,7 +9,7 @@
 .film-scene{display:none}
 .hero-film[data-scene=share] .film-share,.hero-film[data-scene=move] .film-move,.hero-film[data-scene=parallel] .film-parallel{display:block;animation:film-scene 10s both}
 .hero-film[data-scene=parallel] .film-parallel{animation-name:film-scene-last}
-.film-scene use{stroke:none}
+
 .film-scene text{fill:var(--ink);font:500 19px Geist,system-ui,sans-serif;letter-spacing:-.3px;text-anchor:middle;dominant-baseline:middle}
 .film-track{stroke:var(--line);stroke-width:2;fill:none}
 .film-signal{stroke:var(--orange);stroke-width:2.5;fill:none;stroke-dasharray:100;stroke-dashoffset:100}
@@ -27,17 +27,14 @@
 .move-origin,.move-destination{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
 .hero-film[data-scene=move] .move-destination{animation:move-arrive 10s both}
 .hero-film[data-scene=move] .move-signal{animation:move-connect 10s both}
-.move-traveler{transform-origin:144px 95px}
 .hero-film[data-scene=move] .move-traveler{animation:move-travel 10s both}
 .hero-film[data-scene=move] .move-history{animation:move-history 10s both}
 .hero-film[data-scene=parallel] .fork-track{animation:fork-track 10s both}
-.hero-film[data-scene=parallel] .fork-out{animation:fork-signal 10s both}
+.fork-track{stroke:var(--line);stroke-width:2;fill:none}
+.fork-out{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-dasharray:100}
 .fork-parent{transform-origin:320px 36px}
 .hero-film[data-scene=parallel] .fork-parent{animation:fork-parent 10s both}
-.hero-film[data-scene=parallel] .fork-worker{animation:fork-worker 10s both}
-.fork-code{transform-origin:144px 153px;--return-x:176px}
-.fork-test{transform-origin:320px 153px;--return-x:0px}
-.fork-docs{transform-origin:496px 153px;--return-x:-176px}
+.hero-film[data-scene=parallel] .fork-labels{animation:fork-labels 10s both}
 .hero-film[data-scene=parallel] .fork-result{animation:fork-result 10s both}
 .film-copy{width:100%;text-align:center;animation:film-copy 10s both}
 .hero-film[data-scene=parallel] .film-copy{animation-name:film-copy-last}
@@ -61,13 +58,12 @@
 @keyframes share-receive{0%,60%{opacity:0;transform:translateX(0)}62%{opacity:1}76%{opacity:1;transform:translateX(-252px)}78%,100%{opacity:0;transform:translateX(-252px)}}
 @keyframes move-arrive{0%,45%{stroke:var(--line);stroke-dasharray:4 6}60%,100%{stroke:var(--orange);stroke-dasharray:none}}
 @keyframes move-connect{0%,20%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
-@keyframes move-travel{0%,18%{transform:translateX(0)}26%{transform:translate(0,-12px) scale(.95)}55%{transform:translate(352px,-12px) scale(.95)}63%,100%{transform:translateX(352px)}}
-@keyframes move-history{0%,27%{opacity:0}38%,88%{opacity:1}100%{opacity:0}}
-@keyframes fork-track{0%,12%{opacity:0}25%,72%{opacity:1}85%,100%{opacity:0}}
-@keyframes fork-signal{0%,14%{opacity:0;stroke-dashoffset:100}34%{opacity:1;stroke-dashoffset:0}67%{opacity:1;stroke-dashoffset:0}83%,100%{opacity:0;stroke-dashoffset:-100}}
-@keyframes fork-parent{0%{transform:translateY(67px) scale(1.65)}17%,69%{transform:translateY(0) scale(1)}84%,100%{transform:translateY(34px) scale(1.35)}}
-@keyframes fork-worker{0%,23%{opacity:0;transform:translate(var(--return-x),-80px) scale(.5)}39%,68%{opacity:1;transform:translate(0,0) scale(1)}82%,100%{opacity:0;transform:translate(var(--return-x),-80px) scale(.5)}}
-@keyframes fork-result{0%,78%{opacity:0}87%,100%{opacity:1}}
+@keyframes move-travel{0%,20%{transform:translateX(0)}55%,100%{transform:translateX(352px)}}
+@keyframes move-history{0%,51%{opacity:0}59%,88%{opacity:1}100%{opacity:0}}
+@keyframes fork-track{0%,12%{opacity:0}22%,74%{opacity:1}84%,100%{opacity:0}}
+@keyframes fork-parent{0%{transform:translateY(67px) scale(1.65)}17%,82%{transform:translateY(0) scale(1)}91%,100%{transform:translateY(34px) scale(1.35)}}
+@keyframes fork-labels{0%,36%{opacity:0}43%,60%{opacity:1}67%,100%{opacity:0}}
+@keyframes fork-result{0%,86%{opacity:0}93%,100%{opacity:1}}
 @media(max-width:40rem){
   .hero-film{gap:.65rem;grid-template-rows:minmax(0,1fr) auto auto}
   .film-scene text{font-size:23px}

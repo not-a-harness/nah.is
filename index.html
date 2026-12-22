@@ -10,8 +10,8 @@
   <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./guide.css?v=10">
   <link rel="stylesheet" href="./tour.css?v=5">
-  <link rel="stylesheet" href="./hero-film.css?v=2">
-  <script src="./hero-film.js?v=2"></script>
+  <link rel="stylesheet" href="./hero-film.css?v=3">
+  <script src="./hero-film.js?v=3"></script>
   <script defer src="./tour.js?v=10"></script>
   <script defer src="./guide.js?v=6"></script>
 </head>
@@ -144,8 +144,8 @@ SOFTWARE.
                 <circle class="share-reply" cx="446" cy="103" r="5"/>
               </g>
               <g class="film-scene film-move" data-scene="move">
-                <path class="film-track" d="M144 153H496"/>
-                <path class="film-signal move-signal" d="M144 153H496" pathLength="100"/>
+                <path class="film-track" d="M202 96H438"/>
+                <path class="film-signal move-signal" d="M202 96H438" pathLength="100"/>
                 <rect class="move-origin" x="86" y="34" width="116" height="124" rx="18"/>
                 <rect class="move-destination" x="438" y="34" width="116" height="124" rx="18"/>
                 <text x="144" y="184">Desktop</text>
@@ -159,21 +159,33 @@ SOFTWARE.
                 </g>
               </g>
               <g class="film-scene film-parallel" data-scene="parallel">
-                <path class="film-track fork-track" d="M320 66V92Q320 106 306 106H158Q144 106 144 120V135M320 66V135M320 66V92Q320 106 334 106H482Q496 106 496 120V135"/>
-                <path class="film-signal fork-out" d="M320 66V92Q320 106 306 106H158Q144 106 144 120V135M320 66V135M320 66V92Q320 106 334 106H482Q496 106 496 120V135" pathLength="100"/>
+                <defs><path id="fork-code" d="M320 66V92Q320 106 306 106H158Q144 106 144 120V153" pathLength="100"/></defs>
+                <use class="fork-track" href="#fork-code"/>
+                <use class="fork-out" href="#fork-code"/>
+                <defs><path id="fork-test" d="M320 66V153" pathLength="100"/></defs>
+                <use class="fork-track" href="#fork-test"/>
+                <use class="fork-out" href="#fork-test"/>
+                <defs><path id="fork-docs" d="M320 66V92Q320 106 334 106H482Q496 106 496 120V153" pathLength="100"/></defs>
+                <use class="fork-track" href="#fork-docs"/>
+                <use class="fork-out" href="#fork-docs"/>
                 <g class="fork-parent">
                   <use href="#nah-icon" x="290" y="4" width="60" height="61"/>
                 </g>
-                <g class="fork-worker fork-code">
-                  <use href="#nah-icon" x="116" y="124" width="56" height="57"/>
+                <g class="fork-worker" data-route="fork-code">
+                  <rect x="-28" y="-29" width="56" height="24" rx="7" fill="var(--paper)"/>
+                  <use href="#nah-icon" x="-28" y="-29" width="56" height="57"/>
+                </g>
+                <g class="fork-worker" data-route="fork-test">
+                  <rect x="-28" y="-29" width="56" height="24" rx="7" fill="var(--paper)"/>
+                  <use href="#nah-icon" x="-28" y="-29" width="56" height="57"/>
+                </g>
+                <g class="fork-worker" data-route="fork-docs">
+                  <rect x="-28" y="-29" width="56" height="24" rx="7" fill="var(--paper)"/>
+                  <use href="#nah-icon" x="-28" y="-29" width="56" height="57"/>
+                </g>
+                <g class="fork-labels">
                   <text x="144" y="205">Code</text>
-                </g>
-                <g class="fork-worker fork-test">
-                  <use href="#nah-icon" x="292" y="124" width="56" height="57"/>
                   <text x="320" y="205">Tests</text>
-                </g>
-                <g class="fork-worker fork-docs">
-                  <use href="#nah-icon" x="468" y="124" width="56" height="57"/>
                   <text x="496" y="205">Docs</text>
                 </g>
                 <g class="fork-result">

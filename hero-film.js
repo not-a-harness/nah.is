@@ -52,6 +52,24 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setTimeout(() => { film.hidden = true; }, motion.matches ? 0 : 850);
   }
 
+  const workers = Array.from(film.querySelectorAll(".fork-worker"), worker => {
+    const route = document.getElementById(worker.dataset.route);
+    const signal = film.querySelector(`.fork-out[href="#${route.id}"]`);
+    return {worker, route, signal, length: route.getTotalLength()};
+  });
+
+  function moveWorkers(time) {
+    // Retrace each branch, keeping the orange line attached to its bubble.
+    const t = Math.max(0, Math.min(1, (time - .18) / .24, (.82 - time) / .22));
+    const progress = t * t * (3 - 2 * t);
+    for (const {worker, route, signal, length} of workers) {
+      const {x, y} = route.getPointAtLength(progress * length);
+      worker.setAttribute("transform", `translate(${x} ${y}) scale(${.35 + .65 * progress})`);
+      worker.setAttribute("opacity", Math.min(1, progress * 8));
+      signal.setAttribute("stroke-dashoffset", 100 * (1 - progress));
+    }
+  }
+
   function tick(now) {
     if (previous !== null) elapsed += now - previous;
     previous = now;
@@ -61,6 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const next = Math.floor(elapsed / sceneDuration);
     if (next !== sceneIndex) selectScene(next);
+    if (scenes[next].id === "parallel") moveWorkers(elapsed / sceneDuration - next);
     progress.style.transform = `scaleX(${elapsed / duration})`;
     frame = requestAnimationFrame(tick);
   }
