@@ -10,8 +10,10 @@
   <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./guide.css?v=10">
   <link rel="stylesheet" href="./tour.css?v=5">
+  <link rel="stylesheet" href="./hero-film.css?v=1">
   <script defer src="./tour.js?v=10"></script>
   <script defer src="./guide.js?v=6"></script>
+  <script defer src="./hero-film.js?v=1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -111,6 +113,8 @@ SOFTWARE.
   <main id="main">
     <section class="intro" aria-labelledby="headline">
       <div class="wrap lead">
+        <div class="hero-presentation" id="hero-presentation">
+          <div class="hero-still">
         <svg class="hero-logo" role="img" aria-label="NAH. Not a harness" viewBox="48 32 543.2 215.04">
           <g class="brand-mark" transform="translate(48 32) scale(.96)"><use href="#nah-icon" width="220" height="224"/></g>
           <path id="nah-type" class="wordmark" d="M312.32 166.228V87.68H334.891L335.913 111.712L332.818 111.215Q333.811 101.784 337.403 96.279Q340.994 90.775 346.411 88.352Q351.827 85.928 358.397 85.928Q366.719 85.928 372.72 89.52Q378.721 93.111 381.976 99.754Q385.232 106.397 385.232 115.741V166.228H360.12V124.268Q360.12 118.282 359.259 114.091Q358.398 109.901 356.091 107.696Q353.784 105.492 349.579 105.492Q343.476 105.492 340.454 110.354Q337.432 115.216 337.432 124.268V166.228ZM421.59 167.98Q409.268 167.98 401.428 162.315Q393.588 156.65 393.588 146.489Q393.588 136.094 400.304 130.458Q407.02 124.822 419.838 122.136L444.25 117.143Q444.25 110.281 441.227 106.748Q438.205 103.214 432.628 103.214Q427.051 103.214 423.955 105.857Q420.86 108.5 419.926 113.58L394.902 112.675Q397.208 99.039 406.947 92.483Q416.685 85.928 432.628 85.928Q451.024 85.928 460.193 94.265Q469.361 102.601 469.361 119.099V143.949Q469.361 147.511 470.544 148.664Q471.727 149.818 473.917 149.818H475.815V166.228Q474.647 166.608 472.048 166.914Q469.449 167.221 466.938 167.221Q462.499 167.221 458.222 165.717Q453.944 164.213 451.199 160.169Q448.454 156.125 448.454 148.533L450.382 150.46Q448.892 155.774 445.184 159.731Q441.476 163.688 435.577 165.834Q429.679 167.98 421.59 167.98ZM428.131 151.57Q432.832 151.57 436.439 149.686Q440.045 147.803 442.147 144.138Q444.25 140.474 444.25 135.101V131.889L428.949 135.393Q424.452 136.386 421.926 138.561Q419.4 140.736 419.4 144.153Q419.4 147.686 421.576 149.628Q423.751 151.57 428.131 151.57ZM481.688 166.228V62.568H506.8V106.28L503.471 106.456Q504.464 99.448 507.909 94.951Q511.355 90.454 516.523 88.191Q521.692 85.928 527.824 85.928Q536.73 85.928 542.672 89.709Q548.614 93.491 551.607 100.251Q554.6 107.01 554.6 115.741V166.228H529.488V121.464Q529.488 113.61 527.167 109.551Q524.846 105.492 519.122 105.492Q513.282 105.492 510.041 109.668Q506.8 113.843 506.8 122.194V166.228ZM565 166.228V141.905H591.192V166.228Z"/>
@@ -118,6 +122,77 @@ SOFTWARE.
         </svg>
         <h1 id="headline">Describe what needs to get done.</h1>
         <p class="dek">NAH finds the right project and computer. Work from anywhere and invite a friend into the live session.</p>
+          </div>
+          <div class="hero-film" hidden>
+            <svg class="hero-film-art" viewBox="0 0 640 218" aria-hidden="true">
+              <g class="film-scene film-share" data-scene="share">
+                <path class="film-track" d="M190 103H450"/>
+                <path class="film-signal share-signal" d="M190 103H450" pathLength="100"/>
+                <g class="share-host">
+                  <use href="#nah-icon" x="94" y="53" width="100" height="102"/>
+                  <text x="144" y="184">You</text>
+                </g>
+                <g class="share-guest">
+                  <use href="#nah-icon" x="446" y="53" width="100" height="102"/>
+                  <text x="496" y="184">Guest</text>
+                </g>
+                <g class="share-session">
+                  <rect x="250" y="79" width="140" height="48" rx="24"/>
+                  <text x="320" y="104">Live chat</text>
+                </g>
+                <circle class="share-packet" cx="194" cy="103" r="5"/>
+                <circle class="share-reply" cx="446" cy="103" r="5"/>
+              </g>
+              <g class="film-scene film-move" data-scene="move">
+                <path class="film-track" d="M144 153H496"/>
+                <path class="film-signal move-signal" d="M144 153H496" pathLength="100"/>
+                <rect class="move-origin" x="86" y="34" width="116" height="124" rx="18"/>
+                <rect class="move-destination" x="438" y="34" width="116" height="124" rx="18"/>
+                <text x="144" y="184">Desktop</text>
+                <text x="496" y="184">Laptop</text>
+                <g class="move-traveler">
+                  <use href="#nah-icon" x="94" y="44" width="100" height="102"/>
+                </g>
+                <g class="move-history">
+                  <rect x="236" y="70" width="168" height="48" rx="24"/>
+                  <text x="320" y="95">Same history</text>
+                </g>
+              </g>
+              <g class="film-scene film-parallel" data-scene="parallel">
+                <path class="film-track fork-track" d="M320 66V92Q320 106 306 106H158Q144 106 144 120V135M320 66V135M320 66V92Q320 106 334 106H482Q496 106 496 120V135"/>
+                <path class="film-signal fork-out" d="M320 66V92Q320 106 306 106H158Q144 106 144 120V135M320 66V135M320 66V92Q320 106 334 106H482Q496 106 496 120V135" pathLength="100"/>
+                <g class="fork-parent">
+                  <use href="#nah-icon" x="290" y="4" width="60" height="61"/>
+                </g>
+                <g class="fork-worker fork-code">
+                  <use href="#nah-icon" x="116" y="124" width="56" height="57"/>
+                  <text x="144" y="205">Code</text>
+                </g>
+                <g class="fork-worker fork-test">
+                  <use href="#nah-icon" x="292" y="124" width="56" height="57"/>
+                  <text x="320" y="205">Tests</text>
+                </g>
+                <g class="fork-worker fork-docs">
+                  <use href="#nah-icon" x="468" y="124" width="56" height="57"/>
+                  <text x="496" y="205">Docs</text>
+                </g>
+                <g class="fork-result">
+                  <rect x="238" y="124" width="164" height="48" rx="24"/>
+                  <text x="320" y="149">One result</text>
+                </g>
+              </g>
+            </svg>
+            <div class="film-copy" aria-hidden="true">
+              <p class="film-title"></p>
+              <p class="film-description"></p>
+            </div>
+            <div class="film-controls" role="group" aria-label="Intro animation controls">
+              <button type="button" class="film-pause">Pause</button>
+              <span class="film-progress" aria-hidden="true"><span></span></span>
+              <button type="button" class="film-skip">Skip intro</button>
+            </div>
+          </div>
+        </div>
         <a class="primary" id="try-terminal" href="#walkthrough">Try the demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
       </div>
       <div class="stage">
