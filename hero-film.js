@@ -3,7 +3,11 @@
 // The original hero reserves its exact layout throughout the one-shot film.
 // Animations illustrate the workflow using the brand mark; the tour below
 // remains the interactive demonstration of the product itself.
-(() => {
+const heroMotion = matchMedia("(prefers-reduced-motion: reduce)");
+if (!heroMotion.matches) document.documentElement.classList.add("hero-film-pending");
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.classList.remove("hero-film-pending");
   const presentation = document.querySelector("#hero-presentation");
   const film = presentation.querySelector(".hero-film");
   const copy = film.querySelector(".film-copy");
@@ -12,7 +16,7 @@
   const pauseButton = film.querySelector(".film-pause");
   const skipButton = film.querySelector(".film-skip");
   const progress = film.querySelector(".film-progress span");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = heroMotion;
   const scenes = [
     {id: "share", title: "Share a live chat.", description: "Invite a friend. Both of you prompt the same agent."},
     {id: "move", title: "Take your conversation with you.", description: "Continue the same chat and its history on another computer."},
@@ -87,4 +91,4 @@
   motion.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncMotion);
   syncMotion();
-})();
+}, {once: true});

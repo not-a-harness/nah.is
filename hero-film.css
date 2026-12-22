@@ -1,5 +1,6 @@
 .hero-presentation{position:relative}
 .hero-still{transition:opacity .85s ease}
+.hero-film-pending .hero-still{opacity:0;transition:none}
 .hero-presentation.is-playing .hero-still{opacity:0}
 .hero-film[hidden]{display:none}
 .hero-film{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;gap:clamp(.3rem,1vw,.8rem);opacity:1;transition:opacity .85s ease}
