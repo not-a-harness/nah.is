@@ -1,0 +1,35 @@
+/* The tour embeds the app in a bounded window. */
+[hidden] {display:none!important}
+#terminal-pane {
+  background:#141619;
+  color:#faf6f0;
+  white-space:pre-wrap;
+  overflow:auto;
+  overflow-wrap:anywhere;
+  padding:1rem;
+  font:1rem/1.5 "CaskaydiaMono Nerd Font Mono",monospace;
+}
+
+#open-sessions .session-row-content, a[role="button"] {cursor:pointer}
+@media (max-width:40rem) {
+  [inert]:is(button,a), .prompt-mic {display:none!important}
+  .sheet, header.masthead {width:calc(100% - 1rem)}
+  .sheet > main {padding:.5rem 0}
+  .chat-actions :is(#launch-toggle,#sharing-inbox) {--control-size:2.75rem}
+  #session-list .session-row-content {padding-block:.25rem}
+  #session-search {min-width:0;font-size:1rem}
+  :root:not([data-split]) .close-view {display:none!important}
+}
+@media (max-width:34rem) {
+  .topbar {display:grid}
+  .chat-project {max-width:none}
+  .session-footer .column > * {white-space:normal}
+  .session-footer .reset-status a {width:fit-content;max-width:100%}
+}
+
+.message.teammate {
+  --accent: light-dark(#00685f, #73e5d1);
+  --button: #0eac99;
+  --user-turn-label: var(--accent);
+  --user-turn-bg: color-mix(in srgb, var(--paper), var(--button) 12%);
+}

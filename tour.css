@@ -1,0 +1,155 @@
+/* Keep the sample controls independent of the page typography. */
+.tour {
+  --night:#201e1c;
+  --mild:#68605a;
+  --edge:#e0d9d2;
+  --surface:#fffefa;
+  --pale:#f7f3ed;
+  --hover:#eee9e2;
+  --selected:#ffeadb;
+  --active:#ad3b05;
+  --signal:#e85d1a;
+  --positive:#1c7754;
+  --status:#259862;
+  --terminal:#141619;
+  --code: "Geist Mono", ui-monospace, monospace;
+  color-scheme:light;
+  min-width:0;
+  color:var(--night);
+  letter-spacing:-.012em;
+  container:tour / inline-size;
+}
+:root[data-theme="dark"] .tour {
+  --night:#fcf8f2;
+  --mild:#c3bdb5;
+  --edge:#403f3e;
+  --surface:#242527;
+  --pale:#1c1d1f;
+  --hover:#353536;
+  --selected:#462d20;
+  --active:#ff935a;
+  --positive:#9bd4ac;
+  --status:#7bcc9e;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .tour {
+  --night:#fcf8f2;
+  --mild:#c3bdb5;
+  --edge:#403f3e;
+  --surface:#242527;
+  --pale:#1c1d1f;
+  --hover:#353536;
+  --selected:#462d20;
+  --active:#ff935a;
+  --positive:#9bd4ac;
+  --status:#7bcc9e;
+  color-scheme:dark;
+  }
+}
+.tour [hidden]{display:none}
+.tour-caption,.tour-caption>span,.tour-caption button,.segments,.segments button,.project-label,.host,.tile,.dialog-actions,#options button {
+  display:flex;
+  align-items:center;
+}
+.tour-caption {
+  font-size:.88rem;
+  color:var(--mild);
+  justify-content:space-between;
+  margin-bottom:.8rem;
+}
+.tour-caption b{color:var(--night);font-weight:620}
+.tour-caption>span{gap:.65rem}
+.tour-caption>span span{border-left:1px solid var(--edge);line-height:1.15;padding-left:.65rem}
+.tour-caption button{gap:.35rem;font-size:.84rem;padding:.3rem .1rem}
+.tour-caption button:hover{text-decoration:underline}
+.tour-caption svg{width:1rem;height:1rem}
+.window {
+  color-scheme:inherit;
+  background:var(--surface);
+  border:1px solid var(--edge);
+  border-radius:1.15rem;
+  overflow:hidden;
+  box-shadow:0 25px 60px -26px #311b1033,0 3px 8px #311b100d;
+  font:500 .915rem/1.45 Geist,system-ui,sans-serif;
+  isolation:isolate;
+  position:relative;
+}
+.window strong,.window b{font-weight:640}
+.window button{line-height:1.25}
+.window button:focus-visible{outline-offset:-2px}
+#workspace{display:block;width:100%;height:clamp(34rem,74svh,41rem);border:0}
+.dialog-actions button{
+  gap:.25rem;
+  background:var(--surface);
+  border:1px solid var(--edge);
+  padding:.42rem .68rem;
+  border-radius:.45rem;
+  font-size:.82rem;
+  font-weight:580;
+  min-height:2.08rem;
+}
+.window button:hover{background:var(--hover)}
+.window button:focus-visible{outline:2px solid var(--signal)}
+.host svg,.segments svg{height:1.08em;width:1.08em}
+.segments{background:var(--pale);border:1px solid var(--edge);border-radius:.47rem;padding:.13rem;gap:.12rem}
+.segments button{
+  justify-content:center;
+  flex:1;
+  gap:.22rem;
+  padding:.4rem .21rem;
+  border-radius:.34rem;
+  color:var(--mild);
+  font-weight:600;
+  font-size:.765rem;
+}
+.segments button[aria-pressed=true]{background:var(--surface);color:var(--night);box-shadow:0 0 0 1px var(--edge),0 1px 3px #14161912}
+.project-label{font-size:.77rem;gap:.31rem;min-width:0}
+.project-label b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tile{border-radius:.3rem;background:#d8e6ff;color:#375aab;width:1.2rem;height:1.2rem;justify-content:center;flex:none}
+.tile svg{width:.9rem;height:.9rem;stroke-width:2}
+.orders{background:#ffdfca;color:#a23806}
+.press{background:#d5eee0;color:#155a45}
+.studio{background:#e8dbff;color:#6b41a3}
+.host{gap:.25rem;color:var(--mild);font-size:.74rem;flex:none;margin-left:.16rem}
+#demo-hint{margin:.92rem 0 0;font-size:.92rem;color:var(--mild);line-height:1.52;min-height:3.04em}
+#demo-hint strong{font-weight:580;color:var(--night)}
+.curtain{position:absolute;inset:0;background:#14161988;display:grid;place-items:center;padding:.74rem;overflow:auto;z-index:2}
+.dialog{display:flex;flex-direction:column;width:min(100%,22rem);border-radius:.88rem;background:var(--surface);box-shadow:0 16px 38px #24364e33;padding:1.15rem 1.25rem;overflow:auto;max-height:100%}
+#panel-title{display:block;font-size:1.07rem;letter-spacing:-.02em;margin-bottom:.78rem}
+#destinations button{padding-block:.58rem;font-size:.85rem}
+#options{display:flex;flex-direction:column;gap:.55rem;color:var(--mild);font-size:.86rem;font-weight:440;margin-block:.82rem;min-height:0;overflow:auto;padding:.22rem;margin-inline:-.22rem}
+#options>*{flex-shrink:0}
+#options b{color:var(--night)}
+#options .picker-label{font-size:.76rem;color:var(--mild)}
+#options button{border:1px solid var(--edge);border-radius:.42rem;justify-content:space-between;padding:.43rem .62rem;font-weight:570;color:var(--night);font-size:.82rem;min-height:2.08rem}
+#options button:first-child{justify-content:center}
+#options .project-label{font-size:.86rem}
+#options button .host{display:none}
+#sample-category{font:inherit;color:var(--night);background:var(--surface);min-width:0;width:100%;border:1px solid var(--edge);border-radius:.45rem;padding:.4rem .5rem}
+#options button small{color:var(--mild);font-size:.76rem;font-weight:450;margin-left:auto;padding-inline:.35rem}
+#options .chosen-path{font:500 .92rem/1.5 var(--code);overflow-wrap:anywhere}
+.folder-label{font-weight:580;color:var(--night)}
+.folder-label input{display:block;font:400 1rem/1.35 Geist,sans-serif;color:inherit;width:100%;padding:.46rem .58rem;border-radius:.45rem;border:1px solid var(--edge);margin-top:.5rem}
+.dialog-actions{justify-content:flex-end;gap:.45rem}
+.dialog-actions button{min-width:4.7rem;padding:.53rem .8rem}
+#confirm{background:var(--night);color:var(--surface);border:1px solid var(--night)}
+#confirm:disabled{opacity:.52}
+#confirm:enabled:hover{background:var(--active)}
+@container tour (max-width:34rem){
+  #demo-hint{font-size:.86rem}
+  .dialog{padding:1rem}
+}
+@container tour (max-width:22rem){
+  .tour-caption>span{gap:.34rem}
+  .tour-caption>span span{padding-left:.34rem;font-size:.735rem}
+ }
+@media (scripting:none){
+  .tour-caption,.window,#demo-hint{display:none}
+}
+
+@media (max-width:40rem) {
+  .stage .tour {width:calc(100% - 1rem)}
+  #workspace {height:min(44rem, 82svh)}
+  #walkthrough {scroll-margin-top:.5rem}
+}

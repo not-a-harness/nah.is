@@ -2,16 +2,521 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; frame-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08091d">
-  <title>Fork / Join — three NAH workflows in 30 seconds</title>
-  <meta name="description" content="Build a synthwave demo with NAH. Start two tasks before the weekly reset, move a chat to a Mac and hand the lead to a guest.">
-  <link rel="icon" href="data:,">
-  <meta name="color-scheme" content="dark">
-  <script type="module" src="boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta name="description" content="Describe a task and NAH finds the project and machine. Use local or cloud models, access sessions from any browser, and invite a friend into the live chat.">
+  <title>NAH · Your coding agents, from any device</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg?v=3">
+  <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./guide.css?v=10">
+  <link rel="stylesheet" href="./tour.css?v=5">
+  <script defer src="./tour.js?v=10"></script>
+  <script defer src="./guide.js?v=6"></script>
 </head>
 <body>
-  <noscript>Fork / Join needs JavaScript and WebAssembly to play in this browser.</noscript>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="nah-icon" viewBox="0 0 220 224" fill="#E85D1A" stroke="none">
+    <path fill-rule="evenodd" d="M 26 0 H 194 A 26 26 0 0 1 220 26 V 46 H 0 V 26 A 26 26 0 0 1 26 0 Z M 41.5 23 A 9.5 9.5 0 1 0 22.5 23 A 9.5 9.5 0 1 0 41.5 23 Z M 71.5 23 A 9.5 9.5 0 1 0 52.5 23 A 9.5 9.5 0 1 0 71.5 23 Z M 101.5 23 A 9.5 9.5 0 1 0 82.5 23 A 9.5 9.5 0 1 0 101.5 23 Z" />
+    <path d="M 0 58 H 220 V 162 A 26 26 0 0 1 194 188 H 92 L 48 221 Q 38 228 38 215 V 188 H 26 A 26 26 0 0 1 0 162 Z" />
+  </symbol>
+    <symbol id="nah-toolbar" viewBox="0 0 24 24" stroke="none">
+      <path fill="#E85D1A" fill-rule="evenodd" d="M 4.5 2 H 19.5 A 2.5 2.5 0 0 1 22 4.5 V 6 H 2 V 4.5 A 2.5 2.5 0 0 1 4.5 2 Z M 5.85 4 A 0.85 0.85 0 1 0 4.15 4 A 0.85 0.85 0 1 0 5.85 4 Z M 8.85 4 A 0.85 0.85 0 1 0 7.15 4 A 0.85 0.85 0 1 0 8.85 4 Z M 11.85 4 A 0.85 0.85 0 1 0 10.15 4 A 0.85 0.85 0 1 0 11.85 4 Z" />
+      <path fill="#E85D1A" d="M 2 7 H 22 V 15.5 A 2.5 2.5 0 0 1 19.5 18 H 10 L 6 21.6 Q 5 22.3 5 21 V 18 H 4.5 A 2.5 2.5 0 0 1 2 15.5 Z" />
+    </symbol>
+    <symbol id="logic" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></symbol>
+    <symbol id="tests" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7l-6 9a1.5 1.5 0 0 0 1 2h14a1.5 1.5 0 0 0 1-2l-6-9V3M7 14h10"/></symbol>
+    <symbol id="docs" viewBox="0 0 24 24"><path d="M6 3h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 0v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="3"/><circle cx="4" cy="19" r="2.7"/><circle cx="12" cy="19" r="2.7"/><circle cx="20" cy="19" r="2.7"/></g><path d="M12 5v14M4 19v-5q0-3 3-3h10q3 0 3 3v5"/></symbol>
+  <symbol id="windows" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M1.5 1.5H11.25V11.25H1.5ZM12.75 1.5H22.5V11.25H12.75ZM1.5 12.75H11.25V22.5H1.5ZM12.75 12.75H22.5V22.5H12.75Z"/>
+  </symbol>
+  <symbol id="apple" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M16.97.6c.15 1.45-.5 2.92-1.36 3.94-.88 1.05-2.33 1.84-3.72 1.72-.17-1.36.52-2.88 1.46-3.94C14.23 1.32 15.7.7 16.97.6ZM21.04 8.44a5.02 5.02 0 0 0-2.47 4.33c.03 2.36 1.55 3.89 3.02 4.51-.35 1-.95 2.25-1.78 3.42-1.03 1.44-1.99 2.82-3.63 2.75-1.55-.04-2.09-.95-4.03-.95-1.9 0-2.55.93-4 .98-1.57.06-2.68-1.47-3.69-2.94C2.4 17.53.81 12.02 2.99 8.81c1.11-1.68 2.95-2.66 4.93-2.69 1.56-.03 3.05 1.01 4.02 1.01 1 0 2.82-1.22 4.73-1.08 1.01.05 2.96.4 4.37 2.39Z"/>
+  </symbol>
+  <symbol id="synology" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 3v12h2V6Zm4 0v12h2V6Zm4 0v12h2V6Zm4 0v12h2V6Zm4 0v2h2V6Zm0 4v2h2v-2Zm0 6v2h2v-2Z"/>
+  </symbol>
+  <symbol id="move" viewBox="0 0 24 24">
+    <path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5 5-5-5 5-5"/>
+  </symbol>
+    <!--
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Feather License
+
+The MIT License (MIT)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+    -->
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .8 7M4 4v6h6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="wave-chat" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 6h8m-8 4h5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7q0-2 2-2h6l2 2h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></symbol>
+    <symbol id="orders" viewBox="0 0 24 24"><path d="M5 4h14v16l-3.5-2-3.5 2-3.5-2L5 20ZM9 9h6m-6 4h4"/></symbol>
+    <symbol id="studio" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6ZM2 15l10 6 10-6"/></symbol>
+    <symbol id="press" viewBox="0 0 24 24"><path d="M4 4h16v16H4Zm4 5h8m-8 4h3m-3 3h7"/></symbol>
+    <symbol id="pass" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/><circle cx="12" cy="12" r="10"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="wrap mast">
+      <a class="brand" href="#top"><svg class="compact-logo" role="img" aria-label="nah." viewBox="48 32 707.41 215.04">
+        <use href="#nah-icon" x="48" y="32" width="211.2" height="215.04"/>
+        <use href="#nah-type" transform="translate(312.32 87.68) scale(1.5888373987880022) translate(-312.32 -87.68)"/>
+      </svg></a>
+      <nav aria-label="Main"><a href="#walkthrough">Demo</a><a href="#sessions">Quick guide</a><a href="#agents">Parallel agents</a></nav>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>
+      </button>
+      <details class="contents"><summary>Menu</summary><nav aria-label="Guide sections">
+        <a href="#walkthrough">Demo</a><a href="#sessions">Quick guide</a>
+        <a href="#agents">Parallel agents</a>
+      </nav></details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="headline">
+      <div class="wrap lead">
+        <svg class="hero-logo" role="img" aria-label="NAH. Not a harness" viewBox="48 32 543.2 215.04">
+          <g class="brand-mark" transform="translate(48 32) scale(.96)"><use href="#nah-icon" width="220" height="224"/></g>
+          <path id="nah-type" class="wordmark" d="M312.32 166.228V87.68H334.891L335.913 111.712L332.818 111.215Q333.811 101.784 337.403 96.279Q340.994 90.775 346.411 88.352Q351.827 85.928 358.397 85.928Q366.719 85.928 372.72 89.52Q378.721 93.111 381.976 99.754Q385.232 106.397 385.232 115.741V166.228H360.12V124.268Q360.12 118.282 359.259 114.091Q358.398 109.901 356.091 107.696Q353.784 105.492 349.579 105.492Q343.476 105.492 340.454 110.354Q337.432 115.216 337.432 124.268V166.228ZM421.59 167.98Q409.268 167.98 401.428 162.315Q393.588 156.65 393.588 146.489Q393.588 136.094 400.304 130.458Q407.02 124.822 419.838 122.136L444.25 117.143Q444.25 110.281 441.227 106.748Q438.205 103.214 432.628 103.214Q427.051 103.214 423.955 105.857Q420.86 108.5 419.926 113.58L394.902 112.675Q397.208 99.039 406.947 92.483Q416.685 85.928 432.628 85.928Q451.024 85.928 460.193 94.265Q469.361 102.601 469.361 119.099V143.949Q469.361 147.511 470.544 148.664Q471.727 149.818 473.917 149.818H475.815V166.228Q474.647 166.608 472.048 166.914Q469.449 167.221 466.938 167.221Q462.499 167.221 458.222 165.717Q453.944 164.213 451.199 160.169Q448.454 156.125 448.454 148.533L450.382 150.46Q448.892 155.774 445.184 159.731Q441.476 163.688 435.577 165.834Q429.679 167.98 421.59 167.98ZM428.131 151.57Q432.832 151.57 436.439 149.686Q440.045 147.803 442.147 144.138Q444.25 140.474 444.25 135.101V131.889L428.949 135.393Q424.452 136.386 421.926 138.561Q419.4 140.736 419.4 144.153Q419.4 147.686 421.576 149.628Q423.751 151.57 428.131 151.57ZM481.688 166.228V62.568H506.8V106.28L503.471 106.456Q504.464 99.448 507.909 94.951Q511.355 90.454 516.523 88.191Q521.692 85.928 527.824 85.928Q536.73 85.928 542.672 89.709Q548.614 93.491 551.607 100.251Q554.6 107.01 554.6 115.741V166.228H529.488V121.464Q529.488 113.61 527.167 109.551Q524.846 105.492 519.122 105.492Q513.282 105.492 510.041 109.668Q506.8 113.843 506.8 122.194V166.228ZM565 166.228V141.905H591.192V166.228Z"/>
+          <path class="claim" d="M312.32 212.48V192.796H315.887L316.035 198.065L315.561 197.784Q315.902 195.882 316.823 194.687Q317.744 193.492 319.073 192.922Q320.401 192.352 321.955 192.352Q324.175 192.352 325.651 193.329Q327.127 194.306 327.875 195.989Q328.622 197.673 328.622 199.819V212.48H324.7V201.025Q324.7 199.286 324.326 198.091Q323.953 196.896 323.113 196.27Q322.273 195.645 320.897 195.645Q318.817 195.645 317.53 197.021Q316.242 198.398 316.242 201.025V212.48ZM342.253 212.924Q339.441 212.924 337.329 211.659Q335.216 210.393 334.058 208.073Q332.9 205.753 332.9 202.638Q332.9 199.493 334.058 197.192Q335.216 194.89 337.329 193.621Q339.441 192.352 342.253 192.352Q345.065 192.352 347.163 193.621Q349.261 194.89 350.419 197.192Q351.577 199.493 351.577 202.638Q351.577 205.753 350.419 208.073Q349.261 210.393 347.163 211.659Q345.065 212.924 342.253 212.924ZM342.253 209.527Q344.747 209.527 346.124 207.7Q347.5 205.872 347.5 202.638Q347.5 199.412 346.124 197.58Q344.747 195.749 342.253 195.749Q339.76 195.749 338.368 197.58Q336.977 199.412 336.977 202.638Q336.977 205.872 338.368 207.7Q339.76 209.527 342.253 209.527ZM362.759 212.48Q359.955 212.48 358.623 211.189Q357.291 209.897 357.291 207.137V188.186H361.213V206.871Q361.213 208.232 361.808 208.754Q362.404 209.276 363.632 209.276H366.43V212.48ZM354.301 196V192.796H366.43V196ZM385.685 212.924Q382.629 212.924 380.786 211.511Q378.944 210.097 378.944 207.566Q378.944 205.021 380.479 203.581Q382.015 202.142 385.241 201.528L392.005 200.24Q392.005 197.946 390.939 196.807Q389.874 195.667 387.772 195.667Q385.892 195.667 384.808 196.515Q383.724 197.362 383.332 198.96L379.277 198.709Q379.839 195.763 382.052 194.058Q384.264 192.352 387.772 192.352Q391.768 192.352 393.847 194.476Q395.927 196.6 395.927 200.448V208.099Q395.927 208.824 396.182 209.106Q396.437 209.387 396.992 209.387H397.695V212.48Q397.51 212.532 397.096 212.565Q396.682 212.598 396.245 212.598Q394.965 212.598 394.069 212.184Q393.174 211.77 392.723 210.834Q392.271 209.897 392.271 208.306L392.671 208.484Q392.382 209.764 391.398 210.778Q390.414 211.792 388.93 212.358Q387.446 212.924 385.685 212.924ZM386.322 209.831Q388.09 209.831 389.359 209.143Q390.628 208.454 391.317 207.237Q392.005 206.02 392.005 204.458V203.2L386.262 204.31Q384.479 204.651 383.75 205.358Q383.021 206.064 383.021 207.196Q383.021 208.447 383.894 209.139Q384.768 209.831 386.322 209.831ZM410.883 212.48V186.21H414.805V197.221L414.317 197.177Q414.657 195.512 415.541 194.45Q416.426 193.388 417.724 192.87Q419.023 192.352 420.577 192.352Q422.723 192.352 424.196 193.299Q425.668 194.246 426.427 195.937Q427.185 197.628 427.185 199.819V212.48H423.263V200.847Q423.263 198.213 422.353 196.929Q421.443 195.645 419.526 195.645Q417.38 195.645 416.093 196.992Q414.805 198.339 414.805 200.921V212.48ZM438.241 212.924Q435.185 212.924 433.342 211.511Q431.5 210.097 431.5 207.566Q431.5 205.021 433.035 203.581Q434.571 202.142 437.797 201.528L444.561 200.24Q444.561 197.946 443.495 196.807Q442.43 195.667 440.328 195.667Q438.448 195.667 437.364 196.515Q436.28 197.362 435.888 198.96L431.833 198.709Q432.395 195.763 434.608 194.058Q436.82 192.352 440.328 192.352Q444.324 192.352 446.403 194.476Q448.483 196.6 448.483 200.448V208.099Q448.483 208.824 448.738 209.106Q448.993 209.387 449.548 209.387H450.251V212.48Q450.066 212.532 449.652 212.565Q449.238 212.598 448.801 212.598Q447.521 212.598 446.625 212.184Q445.73 211.77 445.279 210.834Q444.827 209.897 444.827 208.306L445.227 208.484Q444.938 209.764 443.954 210.778Q442.97 211.792 441.486 212.358Q440.002 212.924 438.241 212.924ZM438.878 209.831Q440.646 209.831 441.915 209.143Q443.184 208.454 443.873 207.237Q444.561 206.02 444.561 204.458V203.2L438.818 204.31Q437.035 204.651 436.306 205.358Q435.577 206.064 435.577 207.196Q435.577 208.447 436.45 209.139Q437.324 209.831 438.878 209.831ZM453.937 212.48V192.796H457.519L457.681 198.02L457.341 197.917Q457.748 195.238 458.984 194.017Q460.22 192.796 462.321 192.796H464.201V196.304H462.336Q460.834 196.304 459.846 196.796Q458.858 197.288 458.359 198.287Q457.859 199.286 457.859 200.869V212.48ZM467.583 212.48V192.796H471.15L471.298 198.065L470.824 197.784Q471.165 195.882 472.086 194.687Q473.007 193.492 474.336 192.922Q475.664 192.352 477.218 192.352Q479.438 192.352 480.914 193.329Q482.39 194.306 483.138 195.989Q483.885 197.673 483.885 199.819V212.48H479.963V201.025Q479.963 199.286 479.589 198.091Q479.216 196.896 478.376 196.27Q477.536 195.645 476.16 195.645Q474.08 195.645 472.793 197.021Q471.505 198.398 471.505 201.025V212.48ZM497.494 212.924Q494.63 212.924 492.536 211.659Q490.442 210.393 489.302 208.073Q488.163 205.753 488.163 202.638Q488.163 199.523 489.302 197.221Q490.442 194.92 492.507 193.636Q494.571 192.352 497.376 192.352Q500.062 192.352 502.101 193.584Q504.139 194.816 505.264 197.147Q506.389 199.478 506.389 202.786V203.778H492.248Q492.41 206.656 493.798 208.103Q495.185 209.55 497.524 209.55Q499.278 209.55 500.421 208.743Q501.564 207.936 502.016 206.545L506.1 206.826Q505.316 209.572 503.037 211.248Q500.758 212.924 497.494 212.924ZM492.248 200.818H502.23Q502.045 198.191 500.728 196.944Q499.411 195.697 497.376 195.697Q495.296 195.697 493.946 196.999Q492.595 198.302 492.248 200.818ZM518.333 212.924Q515.469 212.924 513.564 212.069Q511.658 211.215 510.656 209.712Q509.653 208.21 509.505 206.279L513.553 206.064Q513.834 207.722 514.911 208.68Q515.987 209.638 518.34 209.638Q520.168 209.638 521.156 209.043Q522.144 208.447 522.144 207.152Q522.144 206.427 521.811 205.946Q521.478 205.465 520.505 205.102Q519.532 204.74 517.652 204.399Q514.788 203.874 513.164 203.104Q511.54 202.335 510.881 201.206Q510.223 200.078 510.223 198.464Q510.223 195.763 512.258 194.058Q514.293 192.352 518.126 192.352Q520.849 192.352 522.584 193.255Q524.32 194.158 525.215 195.634Q526.11 197.11 526.281 198.82L522.255 199.042Q522.196 198.117 521.748 197.34Q521.3 196.563 520.412 196.1Q519.524 195.638 518.052 195.638Q516.157 195.638 515.229 196.381Q514.3 197.125 514.3 198.302Q514.3 199.182 514.666 199.745Q515.033 200.307 515.95 200.662Q516.868 201.017 518.451 201.284Q521.419 201.75 523.121 202.505Q524.823 203.26 525.522 204.388Q526.221 205.517 526.221 207.122Q526.221 209.89 524.042 211.407Q521.863 212.924 518.333 212.924ZM538.232 212.924Q535.368 212.924 533.463 212.069Q531.557 211.215 530.555 209.712Q529.552 208.21 529.404 206.279L533.452 206.064Q533.733 207.722 534.81 208.68Q535.886 209.638 538.239 209.638Q540.067 209.638 541.055 209.043Q542.043 208.447 542.043 207.152Q542.043 206.427 541.71 205.946Q541.377 205.465 540.404 205.102Q539.431 204.74 537.551 204.399Q534.687 203.874 533.063 203.104Q531.439 202.335 530.78 201.206Q530.122 200.078 530.122 198.464Q530.122 195.763 532.157 194.058Q534.192 192.352 538.025 192.352Q540.748 192.352 542.483 193.255Q544.219 194.158 545.114 195.634Q546.009 197.11 546.18 198.82L542.154 199.042Q542.095 198.117 541.647 197.34Q541.199 196.563 540.311 196.1Q539.423 195.638 537.951 195.638Q536.056 195.638 535.128 196.381Q534.199 197.125 534.199 198.302Q534.199 199.182 534.565 199.745Q534.932 200.307 535.849 200.662Q536.767 201.017 538.35 201.284Q541.318 201.75 543.02 202.505Q544.722 203.26 545.421 204.388Q546.12 205.517 546.12 207.122Q546.12 209.89 543.941 211.407Q541.762 212.924 538.232 212.924Z"/>
+        </svg>
+        <h1 id="headline">Describe what needs to get done.</h1>
+        <p class="dek">NAH finds the right project and computer. Work from anywhere and invite a friend into the live session.</p>
+        <a class="primary" id="try-terminal" href="#walkthrough">Try the demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+      </div>
+      <div class="stage">
+        <svg id="communication-waves" class="waves" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="wave" pathLength="100" d="M-50 30C145 30 108 310 427 310H1013C1332 310 1295 30 1490 30"/>
+            <rect id="wave-badge" x="-14" y="-14" width="28" height="28" rx="7"/>
+          </defs>
+          <g class="wave-tracks">
+            <use href="#wave" y="0"/><use href="#wave" y="14"/><use href="#wave" y="28"/><use href="#wave" y="42"/><use href="#wave" y="56"/><use href="#wave" y="70"/><use href="#wave" y="84"/><use href="#wave" y="98"/><use href="#wave" y="112"/><use href="#wave" y="126"/><use href="#wave" y="140"/><use href="#wave" y="154"/><use href="#wave" y="168"/><use href="#wave" y="182"/><use href="#wave" y="196"/><use href="#wave" y="210"/><use href="#wave" y="224"/><use href="#wave" y="238"/>
+          </g>
+          <g class="wave-signals">
+            <use href="#wave" y="14"/>
+            <use href="#wave" y="56"/>
+            <use href="#wave" y="98"/>
+            <use href="#wave" y="140"/>
+            <use href="#wave" y="182"/>
+            <use href="#wave" y="224"/>
+          </g>
+          <g class="wave-packets">
+            <g transform="translate(0 28)">
+              <g>
+                <g class="wave-packet-icon">
+                  <use class="wave-badge" href="#wave-badge"/>
+                  <use href="#wave-chat" x="-8" y="-8" width="16" height="16"/>
+                </g>
+                <animateMotion begin="-3s" dur="23s" repeatCount="indefinite"><mpath href="#wave"/></animateMotion>
+              </g>
+            </g>
+            <g transform="translate(0 112)">
+              <g>
+                <g class="wave-packet-icon">
+                  <use class="wave-badge" href="#wave-badge"/>
+                  <use href="#logic" x="-8" y="-8" width="16" height="16"/>
+                </g>
+                <animateMotion begin="-22s" dur="25s" repeatCount="indefinite" calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#wave"/></animateMotion>
+              </g>
+            </g>
+            <g transform="translate(0 196)">
+              <g>
+                <g class="wave-packet-icon">
+                  <use class="wave-badge" href="#wave-badge"/>
+                  <use href="#docs" x="-8" y="-8" width="16" height="16"/>
+                </g>
+                <animateMotion begin="-22s" dur="26s" repeatCount="indefinite"><mpath href="#wave"/></animateMotion>
+              </g>
+            </g>
+          </g>
+        </svg>
+      <div id="walkthrough" class="tour" role="region" aria-label="Interactive tour of NAH">
+        <div class="tour-caption">
+          <span><b>Interactive tour</b> <span>Sample projects</span></span>
+          <div class="tour-actions">
+            <button type="button" id="wave-motion" aria-label="Pause background animation" aria-pressed="false" title="Pause background animation" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause-icon" d="M9 5v14m6-14v14"/><path class="play-icon" d="m8 5 11 7-11 7Z"/></svg>
+            </button>
+            <button type="button" id="reset-demo"><svg aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+          </div>
+        </div>
+        <div class="window">
+          <iframe title="NAH sample workspace" id="workspace"></iframe>
+          <!-- tour templates -->
+<template id="tour-chat"><svg width="0" height="0" hidden><symbol xmlns="http://www.w3.org/2000/svg" id="windows" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M1.5 1.5H11.25V11.25H1.5ZM12.75 1.5H22.5V11.25H12.75ZM1.5 12.75H11.25V22.5H1.5ZM12.75 12.75H22.5V22.5H12.75Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="apple" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M16.97.6c.15 1.45-.5 2.92-1.36 3.94-.88 1.05-2.33 1.84-3.72 1.72-.17-1.36.52-2.88 1.46-3.94C14.23 1.32 15.7.7 16.97.6ZM21.04 8.44a5.02 5.02 0 0 0-2.47 4.33c.03 2.36 1.55 3.89 3.02 4.51-.35 1-.95 2.25-1.78 3.42-1.03 1.44-1.99 2.82-3.63 2.75-1.55-.04-2.09-.95-4.03-.95-1.9 0-2.55.93-4 .98-1.57.06-2.68-1.47-3.69-2.94C2.4 17.53.81 12.02 2.99 8.81c1.11-1.68 2.95-2.66 4.93-2.69 1.56-.03 3.05 1.01 4.02 1.01 1 0 2.82-1.22 4.73-1.08 1.01.05 2.96.4 4.37 2.39Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="synology" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 3v12h2V6Zm4 0v12h2V6Zm4 0v12h2V6Zm4 0v12h2V6Zm4 0v2h2V6Zm0 4v2h2v-2Zm0 6v2h2v-2Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="arrow-left" viewBox="0 0 24 24">
+    <path d="m12 19-7-7 7-7"/>
+    <path d="M19 12H5"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="folder" viewBox="0 0 24 24">
+    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="move" viewBox="0 0 24 24">
+    <path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5 5-5-5 5-5"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="x" viewBox="0 0 24 24">
+    <path d="M18 6 6 18"/>
+    <path d="m6 6 12 12"/>
+  </symbol></svg><div class="app">
+    <header class="topbar">
+      <a href="#" class="back topbar-back" aria-label="Return to overview" title="Return to the overview and keep this session open">
+        <svg aria-hidden="true"><use href="#arrow-left"></use></svg>
+      </a>
+      <div class="chat-identity">
+        <div class="chat-project">
+          <svg class="chat-project-icon" aria-hidden="true"><use href="#folder"></use></svg>
+          <span id="chat-project-name">Field guide</span>
+        </div>
+        <h1 id="chat-title">Plan the riverside walk</h1>
+      </div>
+      <div class="tools">
+        <div class="action-pins"><button id="project-new" type="button" data-conversation-action="new" title="New chat in project" aria-label="New chat in project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="session-action-label">New chat in project</span></button><button id="move-chat" type="button" aria-haspopup="dialog" data-conversation-action="move" title="Transfer" aria-label="Transfer"><svg class="icon" aria-hidden="true"><use href="#move"></use></svg><span class="session-action-label">Transfer</span></button><button id="share-chat" type="button" aria-haspopup="dialog" data-conversation-action="share" title="Share" aria-label="Share"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm13-7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 11l7-5M8 13l7 5"></path></svg><span class="session-action-label">Share</span></button></div>
+        <nav class="view-switch" aria-label="Chat view">
+          <a id="gui-view" href="#" aria-controls="scroll composer" aria-current="page">GUI</a>
+          <a id="terminal-view" aria-controls="terminal-pane" href="#">TUI</a>
+        </nav>
+        <details class="conversation-actions">
+          <summary aria-label="Conversation actions" title="Conversation actions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"></path></svg>
+          </summary>
+          <div class="conversation-menu"></div>
+        </details>
+        <a href="#" class="back close-view" aria-label="Close view" title="Close the conversation view and keep the session open">
+          <svg aria-hidden="true"><use href="#x"></use></svg>
+        </a>
+      </div>
+    </header>
+    <main id="scroll" aria-label="Conversation transcript" tabindex="0">
+      <div class="column">
+        <div id="messages" aria-label="Conversation"><article class="message user" tabindex="-1"><div class="message-header"><h2><span class="marker" aria-hidden="true">›</span>You</h2><time class="message-time"></time></div><div class="message-text"><p>Can we walk along the river?</p></div></article><article class="message assistant" tabindex="-1"><div class="message-header"><h2><span class="marker" aria-hidden="true">•</span>Codex</h2><time class="message-time"></time></div><div class="message-text"><p>Yes. Take the towpath from the station to Oak Bridge.</p></div></article></div>
+      </div>
+    </main>
+    <section id="terminal-pane" aria-label="Terminal"></section>
+    <div id="composer">
+      <form id="message-form" class="column">
+        <div class="composer-status">
+          <div class="chat-activity">
+            <span class="activity-dot" aria-hidden="true"></span>
+            <span id="chat-status" role="status">Worked for 12s</span>
+            <span id="turn-rate" title="Model generation speed in tokens per second"></span>
+            <span id="turn-elapsed"></span>
+            <span id="terminal-count"></span>
+          </div>
+          <div id="chat-charms" class="chat-charms" role="group" aria-label="Chat charms"></div>
+        </div>
+        <div id="attachments" aria-label="Attached photos" class="prompt-attachments"></div>
+        <p id="agent-warning" role="status"></p>
+        <p id="live-problem" class="status-error" role="status"></p>
+        <p id="attachment-status" role="status"></p>
+        <p id="delivery-status" role="status"></p>
+        <p id="send-feedback" role="status"></p>
+        <p id="close-feedback" role="status"></p>
+        <p id="project-feedback" role="status"></p>
+        <p id="windows-terminal-feedback" role="status"></p>
+        <p id="dictation-status" role="status" class="prompt-listening"></p>
+        <div class="compose-row prompt-widget">
+          <button id="command-toggle" type="button" aria-label="Slash commands" title="Slash commands" aria-expanded="false" aria-controls="command-panel">/</button>
+          <span class="prompt-marker" aria-hidden="true">›</span>
+          <textarea class="prompt-text" id="prompt" rows="1" autocomplete="off" aria-label="Message Codex" placeholder="Ask Codex…" maxlength="4000" enterkeyhint="send" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="command-options"></textarea>
+          <button type="button" class="prompt-attach" id="attach-photo" title="Attach photos or PDFs" aria-label="Attach photos or PDFs"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m20.5 11.5-9 9a6 6 0 0 1-8.5-8.5L13 2a4 4 0 0 1 5.7 5.7L8.6 17.8a2 2 0 0 1-2.8-2.8L15 5.8"></path></svg></button><button type="button" class="session-mic" id="voice-mic" title="Start dictation" aria-label="Start dictation · Message Codex" aria-pressed="false" aria-describedby="dictation-status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"></path></svg></button>
+        <button type="submit" class="prompt-send send" title="Send" aria-label="Send" disabled=""><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"></path></svg></button></div>
+      </form>
+    </div>
+  </div><footer class="session-footer">
+    <div class="column">
+      <div id="session-status" aria-label="Codex session status"><span id="session-fields"><span class="project"><svg class="chat-project-icon" aria-hidden="true"><use href="#folder"></use></svg>Field guide</span> · <span class="host"><svg class="icon machine-icon" aria-hidden="true"><use href="#windows"></use></svg>PC</span> · <span class="model">studio high</span> · <span class="context">Context 86% left</span></span></div>
+      <div class="reset-status" role="status" aria-label="Codex reset credits"><a href="https://chatgpt.com/settings/usage?tab=overview" target="_blank" rel="noopener noreferrer" title="View usage and manage resets in ChatGPT Usage (opens in a new tab)"><span class="weekly-usage"><span><span class="weekly-left">Weekly 23% left</span></span><span><span class="weekly-separator"> · </span><span class="weekly-reset">Resets in 1 day <time></time></span></span></span> </a></div>
+    </div>
+  </footer></template>
+<template id="tour-overview"><svg width="0" height="0" hidden><symbol xmlns="http://www.w3.org/2000/svg" id="windows" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M1.5 1.5H11.25V11.25H1.5ZM12.75 1.5H22.5V11.25H12.75ZM1.5 12.75H11.25V22.5H1.5ZM12.75 12.75H22.5V22.5H12.75Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="apple" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M16.97.6c.15 1.45-.5 2.92-1.36 3.94-.88 1.05-2.33 1.84-3.72 1.72-.17-1.36.52-2.88 1.46-3.94C14.23 1.32 15.7.7 16.97.6ZM21.04 8.44a5.02 5.02 0 0 0-2.47 4.33c.03 2.36 1.55 3.89 3.02 4.51-.35 1-.95 2.25-1.78 3.42-1.03 1.44-1.99 2.82-3.63 2.75-1.55-.04-2.09-.95-4.03-.95-1.9 0-2.55.93-4 .98-1.57.06-2.68-1.47-3.69-2.94C2.4 17.53.81 12.02 2.99 8.81c1.11-1.68 2.95-2.66 4.93-2.69 1.56-.03 3.05 1.01 4.02 1.01 1 0 2.82-1.22 4.73-1.08 1.01.05 2.96.4 4.37 2.39Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="synology" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 3v12h2V6Zm4 0v12h2V6Zm4 0v12h2V6Zm4 0v12h2V6Zm4 0v2h2V6Zm0 4v2h2v-2Zm0 6v2h2v-2Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="moon" viewBox="0 0 24 24">
+    <path d="M20.5 14.2a8.8 8.8 0 0 1-10.7-10.7 9 9 0 1 0 10.7 10.7Z"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+  </symbol><symbol xmlns="http://www.w3.org/2000/svg" id="folder" viewBox="0 0 24 24">
+    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+  </symbol></svg><header class="masthead">
+    <h1><a id="portal-home" class="nah-brand" href="#" title="NAH" aria-label="NAH">
+      <img src="./nah.svg" alt="NAH" width="75" height="26">
+    </a></h1>
+    <div class="chat-actions">
+      <button id="launch-toggle" type="button" title="New project or session" aria-haspopup="dialog" aria-expanded="false" aria-controls="folder-dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M12 5v14"></path>
+        </svg>
+        New
+      </button>
+      <button type="button" id="sharing-inbox" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 7h3v3H7zm7 0h3v3h-3zM7 14h3v3H7zm7 0h3v3"></path>
+        </svg>
+        Join chat
+      </button>
+    </div>
+    <button id="machine-summary" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Machines, 3 of 3 online" data-state="online">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M12 17v4m-5 0h10"></path>
+      </svg>
+      <span>Machines</span><span class="machine-count">3/3</span>
+    </button>
+    <span id="pc-header-status" class="machine-indicator" role="button" tabindex="0" aria-haspopup="dialog" data-route="pc" data-machine="pc" data-state="online" title="PC online" aria-label="PC online"><svg class="icon machine-icon" aria-hidden="true"><use href="#windows"></use></svg><span id="pc-header-label">PC</span></span><span id="mac-header-status" class="machine-indicator" role="button" tabindex="0" aria-haspopup="dialog" data-route="mac" data-machine="mac" data-state="online" title="Mac online" aria-label="Mac online"><svg class="icon machine-icon" aria-hidden="true"><use href="#apple"></use></svg><span id="mac-header-label">Mac</span></span><span id="nas-header-status" class="machine-indicator" role="button" tabindex="0" aria-haspopup="dialog" data-route="nas" data-machine="nas" data-state="online" title="NAS online" aria-label="NAS online"><svg class="icon machine-icon" aria-hidden="true"><use href="#synology"></use></svg><span id="nas-header-label">NAS</span></span>
+    <button id="whats-new-toggle" type="button" aria-label="Notifications" title="Notifications" popovertarget="whats-new">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path>
+      </svg>
+    </button>
+    <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="icon icon-moon" aria-hidden="true"><use href="#moon"></use></svg>
+      <svg class="icon icon-sun" aria-hidden="true"><use href="#sun"></use></svg>
+    </button>
+    <button type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="feature-dialog" id="feature-settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8m4 0h4M4 12h2m4 0h10M4 18h10m4 0h2"></path><circle cx="14" cy="6" r="2"></circle><circle cx="8" cy="12" r="2"></circle><circle cx="16" cy="18" r="2"></circle></svg></button>
+  </header><div class="sheet" id="portal-overview">
+    <p id="portal-error" class="status-error" role="alert"></p>
+    <main>
+        <form id="dispatch-form" aria-label="Start a task">
+          <div class="machine-filters">
+            <div class="machine-picker machine-scope" role="group" aria-label="Filter conversations by machine"><button type="button" data-filter="all" title="Show all sessions and choose the best available machine for each task" aria-pressed="true"><span class="filter-name">All</span></button><button type="button" data-filter="pc" title="Filter conversations by PC" data-state="online" aria-pressed="false"><span class="filter-name">PC</span></button><button type="button" data-filter="mac" title="Filter conversations by Mac" data-state="online" aria-pressed="false"><span class="filter-name">Mac</span></button><button type="button" data-filter="nas" title="Filter conversations by NAS" data-state="online" aria-pressed="false"><span class="filter-name">NAS</span></button></div>
+          </div>
+          <div class="dispatch-box prompt-widget">
+            <textarea class="prompt-text" id="dispatch-prompt" rows="1" autocomplete="off" maxlength="4000" enterkeyhint="send" aria-describedby="dispatch-hint" aria-label="Describe a sample task" placeholder="Describe a task…" required=""></textarea><label id="dispatch-hint" for="dispatch-prompt">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="6" cy="18" r="2"></circle><circle cx="6" cy="6" r="2"></circle><circle cx="18" cy="6" r="2"></circle>
+                <path d="M6 16V8m0 8c0-6 12 0 12-8"></path>
+              </svg>
+              <span>Finds a chat or project</span>
+            </label>
+            <button id="dispatch-model" class="ui-dropdown" type="button" aria-label="Model for this task" aria-haspopup="menu" aria-expanded="false" aria-controls="dispatch-model-menu" title="Choose a model and reasoning effort for a new chat">
+              <span>Auto model</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          <button type="button" class="prompt-attach" id="dispatch-attach" title="Attach photos" aria-label="Attach photos"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m20.5 11.5-9 9a6 6 0 0 1-8.5-8.5L13 2a4 4 0 0 1 5.7 5.7L8.6 17.8a2 2 0 0 1-2.8-2.8L15 5.8"></path></svg></button><button type="button" class="session-mic" id="dispatch-mic" title="Start dictation" aria-label="Start dictation · Ask Codex across all machines" aria-pressed="false" aria-describedby="dispatch-listening"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"></path></svg></button><button type="submit" class="prompt-send primary-terminal" id="dispatch-send" title="Send prompt" aria-label="Send prompt" disabled=""><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"></path></svg></button></div>
+          <div id="dispatch-listening" role="status" class="prompt-listening"></div>
+          <div id="dispatch-images" class="prompt-attachments"></div>
+          <div id="dispatch-image-status" class="status-error" role="alert"></div>
+        </form>
+      <section class="codex-sessions" aria-labelledby="sessions-title">
+        <div class="sessions-heading">
+          <h2 id="sessions-title">Conversations</h2>
+            <div class="session-views">
+              <a id="hands-free" title="Select a conversation first">Hands-free</a>
+              <button id="refresh-sessions" type="button" aria-label="Refresh" title="Refresh conversations">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path id="refresh-icon" d="M20 11a8 8 0 1 0-2 6m2-11v5h-5"></path>
+                </svg>
+                <span>Refresh</span>
+              </button>
+            </div>
+        </div>
+          <div class="session-filters">
+            <input id="session-search" type="search" aria-label="Search conversations" placeholder="Search conversations" aria-controls="session-list" autocomplete="off">
+          </div>
+          <div class="sessions-feedback">
+            <p id="sessions-status" role="status"></p>
+          </div>
+          <div id="session-list">
+            <section aria-labelledby="open-sessions-title">
+              <div class="conversation-heading">
+                <h3 id="open-sessions-title">Open conversations<span class="session-count" id="open-session-count">3</span></h3>
+                <details id="conversation-order">
+                  <summary>Sort <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+                  <div class="order-fields">
+                    <label>Sort by
+                      <span class="ui-select">
+                        <select id="conversationSort">
+                          <option value="newest">Opened — newest first</option>
+                          <option value="oldest">Opened — oldest first</option>
+                          <option value="recent">Last activity — newest first</option>
+                          <option value="stale">Last activity — oldest first</option>
+                          <option value="project">Project name — A–Z</option>
+                          <option value="title">Conversation title — A–Z</option>
+                          <option value="fixed">Fixed — append new chats</option>
+                        </select>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                      </span>
+                    </label>
+                    <label>Priority
+                      <span class="ui-select">
+                        <select id="conversationPriority">
+                          <option value="none">None</option>
+                          <option value="completed">Completed first</option>
+                          <option value="review">Unread completions first</option>
+                          <option value="attention">Needs attention first</option>
+                          <option value="working">Working first</option>
+                          <option value="unread">Unread first</option>
+                          <option value="legacy">Unread and awaiting replies first</option>
+                          <option value="status">Attention → Completed → Working → Idle</option>
+                        </select>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                      </span>
+                    </label>
+                  </div>
+                </details>
+              </div>
+              <ul id="open-sessions"><li data-machine="pc"><span class="session-swipe-action" aria-hidden="true">End conversation</span>
+                <div class="session-row-content">
+                  <div class="session-details">
+                    <strong><a class="open-chat" aria-current="true" aria-description="Latest message seen" aria-label="Plan the riverside walk" href="#"><span class="session-title">Plan the riverside walk</span></a></strong>
+                    <div class="session-metadata">
+                      <span class="session-project"><svg class="icon stock-project-icon" aria-hidden="true"><use href="#folder"></use></svg>Field guide</span>
+                    <span class="machine-badge" data-machine="pc" data-tone="blue" title="Windows PC"><svg class="icon machine-icon" aria-hidden="true"><use href="#windows"></use></svg>PC</span><span class="session-activity" data-activity="completed" title="Latest message seen">Finished</span><div class="session-action-buttons"><div class="action-pins"><button class="new-project-chat" type="button" data-conversation-action="new" title="New chat in project" aria-label="New chat in project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="session-action-label">New chat in project</span></button><button class="close-session" type="button" data-conversation-action="close" title="End conversation" aria-label="End conversation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"></path></svg><span class="session-action-label">End conversation</span></button><button aria-haspopup="dialog" type="button" data-conversation-action="rename" title="Rename chat" aria-label="Rename chat"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M3 21l5-1 12-12a2.83 2.83 0 0 0-4-4L4 16z"></path></svg><span class="session-action-label">Rename chat</span></button></div></div></div>
+                  </div>
+                <p class="favorite-status" role="status"></p></div>
+              </li></ul>
+            </section>
+          </div>
+        <p id="session-end-status" role="status"></p>
+      </section>
+    </main>
+  </div><div id="conversation-divider" role="separator" aria-label="Overview" aria-orientation="vertical" aria-controls="portal-overview" tabindex="0"></div><section id="conversation-pane" aria-label="Conversation"></section></template>
+<!-- end templates -->
+          <div class="curtain" hidden>
+            <div role="dialog" aria-modal="true" aria-labelledby="panel-title" class="dialog">
+              <strong id="panel-title"></strong>
+              <div class="segments" id="destinations" role="group" aria-label="Select machine"></div>
+              <div id="options"></div>
+              <div class="dialog-actions">
+                <button type="button" id="cancel">Cancel</button>
+                <button type="button" id="confirm">Move</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="demo-hint" role="status" aria-live="polite">Choose a conversation or describe a task about the CSV export, app icon or print layout. Sample messages stay in this tab.</p>
+        <noscript>The tour needs JavaScript. You can still read the entire guide below.</noscript>
+      </div>
+      </div>
+    </section>
+    <article class="wrap book">
+      <div class="guide">
+        <h2>Quick guide</h2>
+        <section id="sessions"><details>
+          <summary>Find a session</summary>
+          <p>Search by project or filter by machine. Open sessions and past conversations appear separately.</p>
+        </details></section>
+        <section id="projects"><details>
+          <summary>Start a project</summary>
+          <p>Use <strong>Describe a task</strong> to let NAH find the project folder and machine. To start manually, choose <strong>New</strong> and pick a machine and folder. You can clone a missing repository from GitLab.</p>
+        </details></section>
+        <section id="models"><details>
+          <summary>Use local or cloud models</summary>
+          <p>Work with your configured local and cloud models. In Codex chat, you can also set the reasoning effort and NAH remembers it for new Codex sessions.</p>
+        </details></section>
+        <section id="views"><details>
+          <summary>Switch between chat and terminal</summary>
+          <p>Use <strong>GUI</strong> for messages and attachments. Switch to <strong>TUI</strong> to inspect output or approve a folder. Both views share one session.</p>
+        </details></section>
+        <section id="move-chat"><details>
+          <summary>Move a conversation</summary>
+          <p>Save and push your changes first. Select <strong>Move</strong> and choose a destination. NAH verifies the history before archiving the original. Terminals, unsent files and local edits stay behind.</p>
+        </details></section>
+        <section id="machines"><details>
+          <summary>Where does the code run?</summary>
+          <p>The selected machine runs the agent and its tools. Access sessions on any of your connected computers from one browser, even on your phone.</p>
+        </details></section>
+        <section id="share-chat"><details>
+          <summary>Invite a friend into the session</summary>
+          <p>Open the conversation menu and choose <strong>Share</strong>. One guest can join from their NAH, see the full conversation and prompt the same agent alongside you.</p>
+        </details></section>
+        <section id="answers"><details>
+          <summary>Why is an online machine unavailable?</summary>
+          <p>The host can be online while chat or terminal services reconnect. Check the service status and retry.</p>
+        </details></section>
+      </div>
+      <section id="agents">
+        <h2>Parallel agents</h2>
+        <p id="coordination">Split a review across three agents, then compare their findings.</p>
+          <details class="review">
+            <summary>Try a three-agent review</summary>
+            <div class="demo" role="region" aria-label="Interactive example of a parallel review">
+              <div class="demo-head"><span class="mono">Example run</span><strong>Review a CSV export</strong></div>
+              <div class="scene" data-step="0">
+                <div class="coordinator"><svg aria-hidden="true"><use href="#split"/></svg>Coordinator</div>
+                <div class="links" aria-hidden="true">
+                  <svg viewBox="0 0 600 90" preserveAspectRatio="none" fill="none">
+                    <g class="wires">
+                      <path d="M300 0V16Q300 45 270 45H130Q100 45 100 74V90"/>
+                      <path d="M300 0V90"/>
+                      <path d="M300 0V16Q300 45 330 45H470Q500 45 500 74V90"/>
+                    </g>
+                    <g class="flow">
+                      <path d="M300 0V16Q300 45 270 45H130Q100 45 100 74V90" pathLength="100"/>
+                      <path d="M300 0V90" pathLength="100"/>
+                      <path d="M300 0V16Q300 45 330 45H470Q500 45 500 74V90" pathLength="100"/>
+                    </g>
+                  </svg>
+                  <b></b><b></b><b></b>
+                </div>
+                <div class="workers">
+                  <div class="node"><svg aria-hidden="true"><use href="#logic"/></svg><strong>Logic</strong><span>Trace the writer</span></div>
+                  <div class="node"><svg aria-hidden="true"><use href="#tests"/></svg><strong>Tests</strong><span>Try tricky inputs</span></div>
+                  <div class="node"><svg aria-hidden="true"><use href="#docs"/></svg><strong>Docs</strong><span>Check the spec</span></div>
+                </div>
+              </div>
+              <div class="demo-foot">
+                <div class="steps" role="group" aria-label="Choose a stage">
+                  <button type="button" data-step="0" aria-pressed="true">Assign</button>
+                  <button type="button" data-step="1" aria-pressed="false">Compare</button>
+                  <button type="button" data-step="2" aria-pressed="false">Decide</button>
+                </div>
+                <p id="outcome" aria-live="polite" aria-atomic="true">Three read-only sessions inspect the same revision. Each gets one question and a request for evidence.</p>
+              </div>
+            </div>
+          </details>
+        <details id="controls">
+          <summary>Worker safeguards</summary>
+          <p id="boundaries">Workers start read-only. Give each writer a separate folder. Review the results before merging.</p>
+        </details>
+      </section>
+    </article>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#top"><svg class="compact-logo" role="img" aria-label="nah." viewBox="48 32 707.41 215.04">
+        <use href="#nah-icon" x="48" y="32" width="211.2" height="215.04"/>
+        <use href="#nah-type" transform="translate(312.32 87.68) scale(1.5888373987880022) translate(-312.32 -87.68)"/>
+      </svg></a><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
