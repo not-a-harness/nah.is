@@ -52,6 +52,8 @@ h1{font-size:clamp(2rem,3.8vw,4.25rem);max-width:23ch;margin:.42em auto .25em}
 .primary svg{color:var(--orange);stroke-width:2.5}
 .primary:hover{background:var(--orange);color:#141416}
 .primary:hover svg{color:inherit}
+.project-status{max-width:38ch;margin:.95rem auto 0;color:var(--muted);font-size:.875rem;text-wrap:pretty}
+.project-status strong{color:var(--ink);font-weight:600}
 .stage{position:relative;isolation:isolate;padding:0 0 4rem}
 .waves{width:100%;height:107%;position:absolute;inset:-22% 0 auto;z-index:-1;pointer-events:none}
 .wave-tracks{stroke:var(--orange);stroke-width:1.55;stroke-opacity:.35}
@@ -74,6 +76,20 @@ h1{font-size:clamp(2rem,3.8vw,4.25rem);max-width:23ch;margin:.42em auto .25em}
 .stage .tour{width:min(64rem,86%);margin-inline:auto}
 .book{width:min(64rem,91%);border-top:1px solid var(--line);padding-block:3.75rem;display:grid;grid-template-columns:1fr 1fr;gap:6%}
 .book>*{min-width:0}
+.feature-section{width:min(64rem,91%);border-top:1px solid var(--line);padding-block:clamp(2.5rem,5vw,4rem)}
+.feature-section>h2{text-wrap:pretty}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.9rem}
+.feature{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;min-width:0;padding:clamp(1rem,2.4vw,1.55rem);border:1px solid var(--line);border-radius:1rem;background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
+.feature#share-chat{background:color-mix(in srgb,var(--pine) 6%,var(--paper));border-color:color-mix(in srgb,var(--pine) 35%,var(--line))}
+.feature svg{width:1.55rem;height:1.55rem;color:var(--pine)}
+.feature h3{margin:0;font-size:1.2rem;line-height:1.2;letter-spacing:-.03em}
+.feature p{margin:0}
+.feature a{margin-top:auto;color:var(--pine);font-size:.9rem;font-weight:600}
+.feature-spotlight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:start;gap:clamp(1.5rem,4vw,3rem);margin-top:clamp(2.5rem,5vw,4rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line)}
+.feature-spotlight h2{margin-bottom:1rem}
+.feature-spotlight .demo{margin:0}
+.feature-spotlight #boundaries{font-size:.9rem;color:var(--muted)}
+
 h2{font-size:clamp(2rem,3vw,2.7rem);margin-bottom:1.5rem}
 article p{color:var(--text);margin-bottom:1.25rem}
 article details{border-top:1px solid var(--line)}
@@ -144,7 +160,7 @@ footer .brand{font-size:1.55rem}
 }
 @media(max-width:62rem){
   .book{display:block}
-  #agents{margin-top:3rem}
+  .feature-spotlight{grid-template-columns:1fr}
 }
 @media(max-width:40rem){
   .mast>nav{display:none}

@@ -8,7 +8,7 @@
   <title>NAH · Your coding agents, from any device</title>
   <link rel="icon" type="image/svg+xml" href="./mark.svg?v=3">
   <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./guide.css?v=10">
+  <link rel="stylesheet" href="./guide.css?v=11">
   <link rel="stylesheet" href="./tour.css?v=5">
   <link rel="stylesheet" href="./hero-film.css?v=3">
   <script src="./hero-film.js?v=4"></script>
@@ -99,13 +99,13 @@ SOFTWARE.
         <use href="#nah-icon" x="48" y="32" width="211.2" height="215.04"/>
         <use href="#nah-type" transform="translate(312.32 87.68) scale(1.5888373987880022) translate(-312.32 -87.68)"/>
       </svg></a>
-      <nav aria-label="Main"><a href="#walkthrough">Demo</a><a href="#collaboration">Collaboration</a><a href="#sessions">Quick guide</a><a href="#agents">Parallel agents</a></nav>
+      <nav aria-label="Main"><a href="#walkthrough">Demo</a><a href="#collaboration">Collaboration</a><a href="#features">Features</a><a href="#agents">Parallel agents</a></nav>
       <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
         <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>
       </button>
       <details class="contents"><summary>Menu</summary><nav aria-label="Guide sections">
-        <a href="#walkthrough">Demo</a><a href="#collaboration">Collaboration</a><a href="#sessions">Quick guide</a>
+        <a href="#walkthrough">Demo</a><a href="#collaboration">Collaboration</a><a href="#features">Features</a>
         <a href="#agents">Parallel agents</a>
       </nav></details>
     </div>
@@ -206,6 +206,7 @@ SOFTWARE.
           </div>
         </div>
         <a class="primary" id="try-terminal" href="#walkthrough">Try the demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+        <p class="project-status"><strong>In active development.</strong> NAH is currently in private use.</p>
       </div>
       <div class="stage">
         <svg id="communication-waves" class="waves" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
@@ -514,7 +515,7 @@ SOFTWARE.
           </div>
         </div>
         <p id="demo-hint" role="status" aria-live="polite">Choose a conversation or describe a task about the CSV export, app icon or print layout. Sample messages stay in this tab.</p>
-        <noscript>The tour needs JavaScript. You can still read the entire guide below.</noscript>
+        <noscript>The tour needs JavaScript. You can still explore the features below.</noscript>
       </div>
       </div>
     </section>
@@ -528,86 +529,81 @@ SOFTWARE.
         <p>A collaborator can use your model allowance in a session only if you invite them. You can end sharing at any time. When they return the favor, the next round’s on them.</p>
       </section>
     </article>
-    <article class="wrap book">
-      <div class="guide">
-        <h2>Quick guide</h2>
-        <section id="sessions"><details>
-          <summary>Find a session</summary>
-          <p>Search by project or filter by machine. Open sessions and past conversations appear separately.</p>
-        </details></section>
-        <section id="projects"><details>
-          <summary>Start a project</summary>
-          <p>Use <strong>Describe a task</strong> to let NAH find the project folder and machine. To start manually, choose <strong>New</strong> and pick a machine and folder. You can clone a missing repository from GitLab.</p>
-        </details></section>
-        <section id="models"><details>
-          <summary>Use local or cloud models</summary>
-          <p>Work with your configured local and cloud models. In Codex chat, you can also set the reasoning effort and NAH remembers it for new Codex sessions.</p>
-        </details></section>
-        <section id="views"><details>
-          <summary>Switch between chat and terminal</summary>
-          <p>Use <strong>GUI</strong> for messages and attachments. Switch to <strong>TUI</strong> to inspect output or approve a folder. Both views share one session.</p>
-        </details></section>
-        <section id="move-chat"><details>
-          <summary>Move a conversation</summary>
-          <p>Save and push your changes first. Select <strong>Move</strong> and choose a destination. NAH verifies the history before archiving the original. Terminals, unsent files and local edits stay behind.</p>
-        </details></section>
-        <section id="machines"><details>
-          <summary>Where does the code run?</summary>
-          <p>The selected machine runs the agent and its tools. Access sessions on any of your connected computers from one browser, even on your phone.</p>
-        </details></section>
-        <section id="share-chat"><details>
-          <summary>Invite a collaborator into the session</summary>
-          <p>Open the conversation menu and choose <strong>Share</strong>. Your collaborator can join from their own NAH, see the full conversation and prompt the same agent alongside you.</p>
-        </details></section>
-        <section id="answers"><details>
-          <summary>Why is an online machine unavailable?</summary>
-          <p>The host can be online while chat or terminal services reconnect. Check the service status and retry.</p>
-        </details></section>
+    <article class="wrap feature-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">What you can do with NAH</h2>
+      <div class="feature-grid">
+        <section class="feature" id="projects">
+          <svg aria-hidden="true"><use href="#folder"/></svg>
+          <h3>Start with the task</h3>
+          <p>Describe what needs doing. NAH matches it to a project folder and machine. Pick a folder yourself from <strong>New</strong> whenever you want.</p>
+        </section>
+        <section class="feature" id="share-chat">
+          <svg aria-hidden="true"><use href="#wave-chat"/></svg>
+          <h3>Work with a collaborator</h3>
+          <p>Invite a collaborator into the live session. You both see the full thread and can ask the same agent follow-up questions.</p>
+          <a href="#collaboration">See how sharing works</a>
+        </section>
+        <section class="feature" id="move-chat">
+          <svg aria-hidden="true"><use href="#move"/></svg>
+          <h3>Continue on another machine</h3>
+          <p>Move a Codex conversation to another connected computer and pick up the verified chat history in the same project folder. Push file changes before you move.</p>
+        </section>
+        <section class="feature" id="models">
+          <svg aria-hidden="true"><use href="#logic"/></svg>
+          <h3>Use local or cloud models</h3>
+          <p>Run a model on your own hardware or use a cloud agent like Codex. Both work with the same project picker and conversation view.</p>
+        </section>
+        <section class="feature" id="views">
+          <svg aria-hidden="true"><use href="#monitor"/></svg>
+          <h3>Same session, two views</h3>
+          <p>Use chat for messages and attachments. Switch to the terminal to inspect output or answer a prompt, then go right back to chat.</p>
+        </section>
+        <section class="feature" id="sessions">
+          <svg aria-hidden="true"><use href="#synology"/></svg>
+          <h3>See all your sessions</h3>
+          <p>Open sessions across your PC, Mac and NAS from one browser, even on your phone. Filter by machine or search past conversations by project.</p>
+        </section>
       </div>
-      <section id="agents">
-        <h2>Parallel agents</h2>
-        <p id="coordination">Split a review across three agents, then compare their findings.</p>
-          <details class="review">
-            <summary>Try a three-agent review</summary>
-            <div class="demo" role="region" aria-label="Interactive example of a parallel review">
-              <div class="demo-head"><span class="mono">Example run</span><strong>Review a CSV export</strong></div>
-              <div class="scene" data-step="0">
-                <div class="coordinator"><svg aria-hidden="true"><use href="#split"/></svg>Coordinator</div>
-                <div class="links" aria-hidden="true">
-                  <svg viewBox="0 0 600 90" preserveAspectRatio="none" fill="none">
-                    <g class="wires">
-                      <path d="M300 0V16Q300 45 270 45H130Q100 45 100 74V90"/>
-                      <path d="M300 0V90"/>
-                      <path d="M300 0V16Q300 45 330 45H470Q500 45 500 74V90"/>
-                    </g>
-                    <g class="flow">
-                      <path d="M300 0V16Q300 45 270 45H130Q100 45 100 74V90" pathLength="100"/>
-                      <path d="M300 0V90" pathLength="100"/>
-                      <path d="M300 0V16Q300 45 330 45H470Q500 45 500 74V90" pathLength="100"/>
-                    </g>
-                  </svg>
-                  <b></b><b></b><b></b>
-                </div>
-                <div class="workers">
-                  <div class="node"><svg aria-hidden="true"><use href="#logic"/></svg><strong>Logic</strong><span>Trace the writer</span></div>
-                  <div class="node"><svg aria-hidden="true"><use href="#tests"/></svg><strong>Tests</strong><span>Try tricky inputs</span></div>
-                  <div class="node"><svg aria-hidden="true"><use href="#docs"/></svg><strong>Docs</strong><span>Check the spec</span></div>
-                </div>
-              </div>
-              <div class="demo-foot">
-                <div class="steps" role="group" aria-label="Choose a stage">
-                  <button type="button" data-step="0" aria-pressed="true">Assign</button>
-                  <button type="button" data-step="1" aria-pressed="false">Compare</button>
-                  <button type="button" data-step="2" aria-pressed="false">Decide</button>
-                </div>
-                <p id="outcome" aria-live="polite" aria-atomic="true">Three read-only sessions inspect the same revision. Each gets one question and a request for evidence.</p>
-              </div>
+      <section id="agents" class="feature-spotlight" aria-labelledby="parallel-title">
+        <div>
+          <h2 id="parallel-title">Parallel agents</h2>
+          <p id="coordination">Give each agent a different part of a review. Compare their findings in the conversation that started it.</p>
+          <p id="boundaries">Workers start read-only. Give each writer a separate folder and review the results before merging.</p>
+        </div>
+        <div class="demo" role="region" aria-label="Interactive example of a parallel review">
+          <div class="demo-head"><span class="mono">Example run</span><strong>Review a CSV export</strong></div>
+          <div class="scene" data-step="0">
+            <div class="coordinator"><svg aria-hidden="true"><use href="#split"/></svg>Coordinator</div>
+            <div class="links" aria-hidden="true">
+              <svg viewBox="0 0 600 90" preserveAspectRatio="none" fill="none">
+                <g class="wires">
+                  <path d="M300 0V16Q300 45 270 45H130Q100 45 100 74V90"/>
+                  <path d="M300 0V90"/>
+                  <path d="M300 0V16Q300 45 330 45H470Q500 45 500 74V90"/>
+                </g>
+                <g class="flow">
+                  <path d="M300 0V16Q300 45 270 45H130Q100 45 100 74V90" pathLength="100"/>
+                  <path d="M300 0V90" pathLength="100"/>
+                  <path d="M300 0V16Q300 45 330 45H470Q500 45 500 74V90" pathLength="100"/>
+                </g>
+              </svg>
+              <b></b><b></b><b></b>
             </div>
-          </details>
-        <details id="controls">
-          <summary>Worker safeguards</summary>
-          <p id="boundaries">Workers start read-only. Give each writer a separate folder. Review the results before merging.</p>
-        </details>
+            <div class="workers">
+              <div class="node"><svg aria-hidden="true"><use href="#logic"/></svg><strong>Logic</strong><span>Trace the writer</span></div>
+              <div class="node"><svg aria-hidden="true"><use href="#tests"/></svg><strong>Tests</strong><span>Try tricky inputs</span></div>
+              <div class="node"><svg aria-hidden="true"><use href="#docs"/></svg><strong>Docs</strong><span>Check the spec</span></div>
+            </div>
+          </div>
+          <div class="demo-foot">
+            <div class="steps" role="group" aria-label="Choose a stage">
+              <button type="button" data-step="0" aria-pressed="true">Assign</button>
+              <button type="button" data-step="1" aria-pressed="false">Compare</button>
+              <button type="button" data-step="2" aria-pressed="false">Decide</button>
+            </div>
+            <p id="outcome" aria-live="polite" aria-atomic="true">Three read-only sessions inspect the same revision. Each gets one question and a request for evidence.</p>
+          </div>
+        </div>
       </section>
     </article>
   </main>
