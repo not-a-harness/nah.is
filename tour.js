@@ -172,7 +172,7 @@
     current = item;
     renderChat();
     renderList();
-    hint.textContent = item.project + " runs on the " + item.host + ". Switch views, transfer the chat or share it with a friend.";
+    hint.textContent = item.project + " runs on the " + item.host + ". Switch views, transfer the chat or share it with a collaborator.";
   }
   function renderList() {
     const query = search.value.trim().toLowerCase();
@@ -354,11 +354,11 @@
     out.replaceChildren();
     confirm.hidden = action === "new";
     if (action === "share") {
-      confirm.textContent = "Simulate friend joining";
+      confirm.textContent = "Simulate collaborator joining";
       confirm.disabled = false;
       out.append(element("b", "chosen-path", current.title));
-      out.append(element("p", "", "In NAH, send a private invite to a friend. They can see the full chat and prompt the same agent alongside you."));
-      out.append(element("p", "", "This demo uses a sample guest named Sam."));
+      out.append(element("p", "", "In NAH, send a private invite to a collaborator. They can see the full chat and prompt the same agent alongside you."));
+      out.append(element("p", "", "In this demo, your collaborator is Sam."));
       return;
     }
     if (action === "move") {
@@ -434,7 +434,7 @@
     destination = move ? null : "NAS";
     const choices = sharing ? [] : Object.keys(hosts).filter(name => !move || name !== current.host);
     get("destinations").hidden = sharing;
-    get("panel-title").textContent = sharing ? "Share with a friend" : move ? "Move conversation" : "Choose a project folder";
+    get("panel-title").textContent = sharing ? "Share with a collaborator" : move ? "Move conversation" : "Choose a project folder";
     chooseHost(get("destinations"), choices, destination, name => {
       destination = name;
       if (action === "create") {

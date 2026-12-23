@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const progress = film.querySelector(".film-progress span");
   const motion = heroMotion;
   const scenes = [
-    {id: "share", title: "Share a live chat.", description: "Invite a friend. Both of you prompt the same agent."},
+    {id: "share", title: "Share a live chat.", description: "Invite a collaborator. Both of you prompt the same agent."},
     {id: "move", title: "Take your conversation with you.", description: "Continue the same chat and its history on another computer."},
     {id: "parallel", title: "Work together, in parallel.", description: "Delegate code, tests and docs to separate agents, then bring the results together."}
   ];

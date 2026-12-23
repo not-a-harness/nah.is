@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF6F0">
-  <meta name="description" content="Describe a task and NAH finds the project and machine. Use local or cloud models, access sessions from any browser, and invite a friend into the live chat.">
+  <meta name="description" content="Describe a task and NAH finds the project and machine. Use local or cloud models, access sessions from any browser, and invite a collaborator into the live chat.">
   <title>NAH · Your coding agents, from any device</title>
   <link rel="icon" type="image/svg+xml" href="./mark.svg?v=3">
   <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./guide.css?v=10">
   <link rel="stylesheet" href="./tour.css?v=5">
   <link rel="stylesheet" href="./hero-film.css?v=3">
-  <script src="./hero-film.js?v=3"></script>
-  <script defer src="./tour.js?v=10"></script>
+  <script src="./hero-film.js?v=4"></script>
+  <script defer src="./tour.js?v=11"></script>
   <script defer src="./guide.js?v=6"></script>
 </head>
 <body>
@@ -99,13 +99,13 @@ SOFTWARE.
         <use href="#nah-icon" x="48" y="32" width="211.2" height="215.04"/>
         <use href="#nah-type" transform="translate(312.32 87.68) scale(1.5888373987880022) translate(-312.32 -87.68)"/>
       </svg></a>
-      <nav aria-label="Main"><a href="#walkthrough">Demo</a><a href="#sessions">Quick guide</a><a href="#agents">Parallel agents</a></nav>
+      <nav aria-label="Main"><a href="#walkthrough">Demo</a><a href="#collaboration">Collaboration</a><a href="#sessions">Quick guide</a><a href="#agents">Parallel agents</a></nav>
       <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
         <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>
       </button>
       <details class="contents"><summary>Menu</summary><nav aria-label="Guide sections">
-        <a href="#walkthrough">Demo</a><a href="#sessions">Quick guide</a>
+        <a href="#walkthrough">Demo</a><a href="#collaboration">Collaboration</a><a href="#sessions">Quick guide</a>
         <a href="#agents">Parallel agents</a>
       </nav></details>
     </div>
@@ -121,7 +121,7 @@ SOFTWARE.
           <path class="claim" d="M312.32 212.48V192.796H315.887L316.035 198.065L315.561 197.784Q315.902 195.882 316.823 194.687Q317.744 193.492 319.073 192.922Q320.401 192.352 321.955 192.352Q324.175 192.352 325.651 193.329Q327.127 194.306 327.875 195.989Q328.622 197.673 328.622 199.819V212.48H324.7V201.025Q324.7 199.286 324.326 198.091Q323.953 196.896 323.113 196.27Q322.273 195.645 320.897 195.645Q318.817 195.645 317.53 197.021Q316.242 198.398 316.242 201.025V212.48ZM342.253 212.924Q339.441 212.924 337.329 211.659Q335.216 210.393 334.058 208.073Q332.9 205.753 332.9 202.638Q332.9 199.493 334.058 197.192Q335.216 194.89 337.329 193.621Q339.441 192.352 342.253 192.352Q345.065 192.352 347.163 193.621Q349.261 194.89 350.419 197.192Q351.577 199.493 351.577 202.638Q351.577 205.753 350.419 208.073Q349.261 210.393 347.163 211.659Q345.065 212.924 342.253 212.924ZM342.253 209.527Q344.747 209.527 346.124 207.7Q347.5 205.872 347.5 202.638Q347.5 199.412 346.124 197.58Q344.747 195.749 342.253 195.749Q339.76 195.749 338.368 197.58Q336.977 199.412 336.977 202.638Q336.977 205.872 338.368 207.7Q339.76 209.527 342.253 209.527ZM362.759 212.48Q359.955 212.48 358.623 211.189Q357.291 209.897 357.291 207.137V188.186H361.213V206.871Q361.213 208.232 361.808 208.754Q362.404 209.276 363.632 209.276H366.43V212.48ZM354.301 196V192.796H366.43V196ZM385.685 212.924Q382.629 212.924 380.786 211.511Q378.944 210.097 378.944 207.566Q378.944 205.021 380.479 203.581Q382.015 202.142 385.241 201.528L392.005 200.24Q392.005 197.946 390.939 196.807Q389.874 195.667 387.772 195.667Q385.892 195.667 384.808 196.515Q383.724 197.362 383.332 198.96L379.277 198.709Q379.839 195.763 382.052 194.058Q384.264 192.352 387.772 192.352Q391.768 192.352 393.847 194.476Q395.927 196.6 395.927 200.448V208.099Q395.927 208.824 396.182 209.106Q396.437 209.387 396.992 209.387H397.695V212.48Q397.51 212.532 397.096 212.565Q396.682 212.598 396.245 212.598Q394.965 212.598 394.069 212.184Q393.174 211.77 392.723 210.834Q392.271 209.897 392.271 208.306L392.671 208.484Q392.382 209.764 391.398 210.778Q390.414 211.792 388.93 212.358Q387.446 212.924 385.685 212.924ZM386.322 209.831Q388.09 209.831 389.359 209.143Q390.628 208.454 391.317 207.237Q392.005 206.02 392.005 204.458V203.2L386.262 204.31Q384.479 204.651 383.75 205.358Q383.021 206.064 383.021 207.196Q383.021 208.447 383.894 209.139Q384.768 209.831 386.322 209.831ZM410.883 212.48V186.21H414.805V197.221L414.317 197.177Q414.657 195.512 415.541 194.45Q416.426 193.388 417.724 192.87Q419.023 192.352 420.577 192.352Q422.723 192.352 424.196 193.299Q425.668 194.246 426.427 195.937Q427.185 197.628 427.185 199.819V212.48H423.263V200.847Q423.263 198.213 422.353 196.929Q421.443 195.645 419.526 195.645Q417.38 195.645 416.093 196.992Q414.805 198.339 414.805 200.921V212.48ZM438.241 212.924Q435.185 212.924 433.342 211.511Q431.5 210.097 431.5 207.566Q431.5 205.021 433.035 203.581Q434.571 202.142 437.797 201.528L444.561 200.24Q444.561 197.946 443.495 196.807Q442.43 195.667 440.328 195.667Q438.448 195.667 437.364 196.515Q436.28 197.362 435.888 198.96L431.833 198.709Q432.395 195.763 434.608 194.058Q436.82 192.352 440.328 192.352Q444.324 192.352 446.403 194.476Q448.483 196.6 448.483 200.448V208.099Q448.483 208.824 448.738 209.106Q448.993 209.387 449.548 209.387H450.251V212.48Q450.066 212.532 449.652 212.565Q449.238 212.598 448.801 212.598Q447.521 212.598 446.625 212.184Q445.73 211.77 445.279 210.834Q444.827 209.897 444.827 208.306L445.227 208.484Q444.938 209.764 443.954 210.778Q442.97 211.792 441.486 212.358Q440.002 212.924 438.241 212.924ZM438.878 209.831Q440.646 209.831 441.915 209.143Q443.184 208.454 443.873 207.237Q444.561 206.02 444.561 204.458V203.2L438.818 204.31Q437.035 204.651 436.306 205.358Q435.577 206.064 435.577 207.196Q435.577 208.447 436.45 209.139Q437.324 209.831 438.878 209.831ZM453.937 212.48V192.796H457.519L457.681 198.02L457.341 197.917Q457.748 195.238 458.984 194.017Q460.22 192.796 462.321 192.796H464.201V196.304H462.336Q460.834 196.304 459.846 196.796Q458.858 197.288 458.359 198.287Q457.859 199.286 457.859 200.869V212.48ZM467.583 212.48V192.796H471.15L471.298 198.065L470.824 197.784Q471.165 195.882 472.086 194.687Q473.007 193.492 474.336 192.922Q475.664 192.352 477.218 192.352Q479.438 192.352 480.914 193.329Q482.39 194.306 483.138 195.989Q483.885 197.673 483.885 199.819V212.48H479.963V201.025Q479.963 199.286 479.589 198.091Q479.216 196.896 478.376 196.27Q477.536 195.645 476.16 195.645Q474.08 195.645 472.793 197.021Q471.505 198.398 471.505 201.025V212.48ZM497.494 212.924Q494.63 212.924 492.536 211.659Q490.442 210.393 489.302 208.073Q488.163 205.753 488.163 202.638Q488.163 199.523 489.302 197.221Q490.442 194.92 492.507 193.636Q494.571 192.352 497.376 192.352Q500.062 192.352 502.101 193.584Q504.139 194.816 505.264 197.147Q506.389 199.478 506.389 202.786V203.778H492.248Q492.41 206.656 493.798 208.103Q495.185 209.55 497.524 209.55Q499.278 209.55 500.421 208.743Q501.564 207.936 502.016 206.545L506.1 206.826Q505.316 209.572 503.037 211.248Q500.758 212.924 497.494 212.924ZM492.248 200.818H502.23Q502.045 198.191 500.728 196.944Q499.411 195.697 497.376 195.697Q495.296 195.697 493.946 196.999Q492.595 198.302 492.248 200.818ZM518.333 212.924Q515.469 212.924 513.564 212.069Q511.658 211.215 510.656 209.712Q509.653 208.21 509.505 206.279L513.553 206.064Q513.834 207.722 514.911 208.68Q515.987 209.638 518.34 209.638Q520.168 209.638 521.156 209.043Q522.144 208.447 522.144 207.152Q522.144 206.427 521.811 205.946Q521.478 205.465 520.505 205.102Q519.532 204.74 517.652 204.399Q514.788 203.874 513.164 203.104Q511.54 202.335 510.881 201.206Q510.223 200.078 510.223 198.464Q510.223 195.763 512.258 194.058Q514.293 192.352 518.126 192.352Q520.849 192.352 522.584 193.255Q524.32 194.158 525.215 195.634Q526.11 197.11 526.281 198.82L522.255 199.042Q522.196 198.117 521.748 197.34Q521.3 196.563 520.412 196.1Q519.524 195.638 518.052 195.638Q516.157 195.638 515.229 196.381Q514.3 197.125 514.3 198.302Q514.3 199.182 514.666 199.745Q515.033 200.307 515.95 200.662Q516.868 201.017 518.451 201.284Q521.419 201.75 523.121 202.505Q524.823 203.26 525.522 204.388Q526.221 205.517 526.221 207.122Q526.221 209.89 524.042 211.407Q521.863 212.924 518.333 212.924ZM538.232 212.924Q535.368 212.924 533.463 212.069Q531.557 211.215 530.555 209.712Q529.552 208.21 529.404 206.279L533.452 206.064Q533.733 207.722 534.81 208.68Q535.886 209.638 538.239 209.638Q540.067 209.638 541.055 209.043Q542.043 208.447 542.043 207.152Q542.043 206.427 541.71 205.946Q541.377 205.465 540.404 205.102Q539.431 204.74 537.551 204.399Q534.687 203.874 533.063 203.104Q531.439 202.335 530.78 201.206Q530.122 200.078 530.122 198.464Q530.122 195.763 532.157 194.058Q534.192 192.352 538.025 192.352Q540.748 192.352 542.483 193.255Q544.219 194.158 545.114 195.634Q546.009 197.11 546.18 198.82L542.154 199.042Q542.095 198.117 541.647 197.34Q541.199 196.563 540.311 196.1Q539.423 195.638 537.951 195.638Q536.056 195.638 535.128 196.381Q534.199 197.125 534.199 198.302Q534.199 199.182 534.565 199.745Q534.932 200.307 535.849 200.662Q536.767 201.017 538.35 201.284Q541.318 201.75 543.02 202.505Q544.722 203.26 545.421 204.388Q546.12 205.517 546.12 207.122Q546.12 209.89 543.941 211.407Q541.762 212.924 538.232 212.924Z"/>
         </svg>
         <h1 id="headline">Describe what needs to get done.</h1>
-        <p class="dek">NAH finds the right project and computer. Work from anywhere and invite a friend into the live session.</p>
+        <p class="dek">NAH finds the right project and computer. Work from anywhere and invite a collaborator into the live session.</p>
           </div>
           <div class="hero-film" hidden>
             <svg class="hero-film-art" viewBox="0 0 640 218" aria-hidden="true">
@@ -134,7 +134,7 @@ SOFTWARE.
                 </g>
                 <g class="share-guest">
                   <use href="#nah-icon" x="446" y="53" width="100" height="102"/>
-                  <text x="496" y="184">Guest</text>
+                  <text x="496" y="184">Collaborator</text>
                 </g>
                 <g class="share-session">
                   <rect x="250" y="79" width="140" height="48" rx="24"/>
@@ -518,6 +518,16 @@ SOFTWARE.
       </div>
       </div>
     </section>
+    <article class="wrap book" id="collaboration" aria-labelledby="meat-proxy">
+      <section>
+        <h2 id="meat-proxy">Don’t be a <a href="https://gruhn.me/blog/2026-08-03/">meat proxy</a>.</h2>
+        <p>Invite a collaborator into your live session. You both see the same conversation and can talk to the same agent directly. Give your clipboard the day off.</p>
+      </section>
+      <section>
+        <h2>Token Muling</h2>
+        <p>A collaborator can use your model allowance in a session only if you invite them. You can end sharing at any time. When they return the favor, the next round’s on them.</p>
+      </section>
+    </article>
     <article class="wrap book">
       <div class="guide">
         <h2>Quick guide</h2>
@@ -546,8 +556,8 @@ SOFTWARE.
           <p>The selected machine runs the agent and its tools. Access sessions on any of your connected computers from one browser, even on your phone.</p>
         </details></section>
         <section id="share-chat"><details>
-          <summary>Invite a friend into the session</summary>
-          <p>Open the conversation menu and choose <strong>Share</strong>. One guest can join from their NAH, see the full conversation and prompt the same agent alongside you.</p>
+          <summary>Invite a collaborator into the session</summary>
+          <p>Open the conversation menu and choose <strong>Share</strong>. Your collaborator can join from their own NAH, see the full conversation and prompt the same agent alongside you.</p>
         </details></section>
         <section id="answers"><details>
           <summary>Why is an online machine unavailable?</summary>
