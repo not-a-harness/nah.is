@@ -1,74 +1,70 @@
-.hero-presentation{position:relative}
-.hero-still{transition:opacity .85s ease}
-.hero-film-pending .hero-still{opacity:0;transition:none}
-.hero-presentation.is-playing .hero-still{opacity:0}
-.hero-film[hidden]{display:none}
-.hero-film{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;gap:clamp(.3rem,1vw,.8rem);opacity:1;transition:opacity .85s ease}
-.hero-presentation.is-ending .hero-film{opacity:0;pointer-events:none}
-.hero-film-art{width:min(100%,42rem);height:100%;min-height:0;overflow:visible;stroke:none;fill:none;align-self:center}
-.film-scene{display:none}
-.hero-film[data-scene=share] .film-share,.hero-film[data-scene=move] .film-move,.hero-film[data-scene=parallel] .film-parallel{display:block;animation:film-scene 10s both}
-.hero-film[data-scene=parallel] .film-parallel{animation-name:film-scene-last}
-
-.film-scene text{fill:var(--ink);font:500 19px Geist,system-ui,sans-serif;letter-spacing:-.3px;text-anchor:middle;dominant-baseline:middle}
-.film-track{stroke:var(--line);stroke-width:2;fill:none}
-.film-signal{stroke:var(--orange);stroke-width:2.5;fill:none;stroke-dasharray:100;stroke-dashoffset:100}
-.share-session rect,.move-history rect,.fork-result rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
-.share-session text,.move-history text,.fork-result text{font:500 17px "Geist Mono",monospace;fill:var(--pine)}
-.share-host{transform-origin:144px 104px}
-.share-guest{transform-origin:496px 104px}
-.hero-film[data-scene=share] .share-host{animation:share-host 10s both}
-.hero-film[data-scene=share] .share-guest{animation:share-guest 10s both}
-.hero-film[data-scene=share] .share-session{animation:share-session 10s both}
-.hero-film[data-scene=share] .share-signal{animation:share-connect 10s both}
-.share-packet,.share-reply{fill:var(--orange);opacity:0}
-.hero-film[data-scene=share] .share-packet{animation:share-send 10s both}
-.hero-film[data-scene=share] .share-reply{animation:share-receive 10s both}
-.move-origin,.move-destination{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
-.hero-film[data-scene=move] .move-destination{animation:move-arrive 10s both}
-.hero-film[data-scene=move] .move-signal{animation:move-connect 10s both}
-.hero-film[data-scene=move] .move-traveler{animation:move-travel 10s both}
-.hero-film[data-scene=move] .move-history{animation:move-history 10s both}
-.hero-film[data-scene=parallel] .fork-track{animation:fork-track 10s both}
-.fork-track{stroke:var(--line);stroke-width:2;fill:none}
-.fork-out{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-dasharray:100}
-.fork-parent{transform-origin:320px 36px}
-.hero-film[data-scene=parallel] .fork-parent{animation:fork-parent 10s both}
-.hero-film[data-scene=parallel] .fork-labels{animation:fork-labels 10s both}
-.hero-film[data-scene=parallel] .fork-result{animation:fork-result 10s both}
-.film-copy{width:100%;text-align:center;animation:film-copy 10s both}
-.hero-film[data-scene=parallel] .film-copy{animation-name:film-copy-last}
-.film-title{font-size:clamp(1.7rem,3.8vw,3.6rem);font-weight:670;letter-spacing:-.043em;line-height:1.05;text-wrap:balance;color:var(--ink)}
-.film-description{margin:.48rem auto 0;color:var(--text);font-size:clamp(.95rem,1.34vw,1.2rem);line-height:1.45;max-width:43em;text-wrap:balance}
-.film-controls{display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:.78rem;color:var(--muted);line-height:1.5}
-.film-controls button{padding:.35rem .2rem;white-space:nowrap}
-.film-controls button:hover{color:var(--pine)}
-.film-progress{height:2px;width:clamp(3rem,10vw,8rem);background:var(--line);overflow:hidden;border-radius:1px}
-.film-progress span{display:block;background:var(--orange);width:100%;height:100%;transform:scaleX(0);transform-origin:left center}
-.hero-film.is-paused *{animation-play-state:paused!important}
-@keyframes film-scene{0%{opacity:0;transform:translateY(4px)}7%,91%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
-@keyframes film-copy{0%{opacity:0;transform:translateY(5px)}8%,92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
-@keyframes film-scene-last{0%{opacity:0;transform:translateY(4px)}7%,100%{opacity:1;transform:translateY(0)}}
-@keyframes film-copy-last{0%{opacity:0;transform:translateY(5px)}8%,100%{opacity:1;transform:translateY(0)}}
-@keyframes share-host{0%,9%{transform:translateX(176px) scale(1.12)}25%,100%{transform:translateX(0) scale(1)}}
-@keyframes share-guest{0%,29%{opacity:0;transform:translateX(-22px) scale(.8)}40%,100%{opacity:1;transform:translateX(0) scale(1)}}
-@keyframes share-session{0%,26%{opacity:0}38%,100%{opacity:1}}
-@keyframes share-connect{0%,18%{stroke-dashoffset:100;opacity:0}26%{opacity:1}40%,100%{stroke-dashoffset:0;opacity:.65}}
-@keyframes share-send{0%,41%{opacity:0;transform:translateX(0)}43%{opacity:1}55%{opacity:1;transform:translateX(252px)}57%,100%{opacity:0;transform:translateX(252px)}}
-@keyframes share-receive{0%,60%{opacity:0;transform:translateX(0)}62%{opacity:1}76%{opacity:1;transform:translateX(-252px)}78%,100%{opacity:0;transform:translateX(-252px)}}
-@keyframes move-arrive{0%,45%{stroke:var(--line);stroke-dasharray:4 6}60%,100%{stroke:var(--orange);stroke-dasharray:none}}
-@keyframes move-connect{0%,20%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
-@keyframes move-travel{0%,20%{transform:translateX(0)}55%,100%{transform:translateX(352px)}}
-@keyframes move-history{0%,51%{opacity:0}59%,88%{opacity:1}100%{opacity:0}}
-@keyframes fork-track{0%,12%{opacity:0}22%,74%{opacity:1}84%,100%{opacity:0}}
-@keyframes fork-parent{0%{transform:translateY(67px) scale(1.65)}17%,82%{transform:translateY(0) scale(1)}91%,100%{transform:translateY(34px) scale(1.35)}}
-@keyframes fork-labels{0%,36%{opacity:0}43%,60%{opacity:1}67%,100%{opacity:0}}
-@keyframes fork-result{0%,86%{opacity:0}93%,100%{opacity:1}}
-@media(max-width:40rem){
-  .hero-film{gap:.65rem;grid-template-rows:minmax(0,1fr) auto auto}
-  .film-scene text{font-size:23px}
-  .share-session text,.move-history text,.fork-result text{font-size:17px}
-  .film-title{font-size:clamp(1.6rem,6.85vw,2.4rem)}
-  .film-description{font-size:.97rem}
+.hero-presentation {
+  position: relative;
 }
-@media(prefers-reduced-motion:reduce){.hero-still,.hero-film{transition:none}.hero-film *{animation:none!important}}
+
+.hero-presentation.is-playing .hero-still {
+  display: none;
+}
+
+.hero-film[hidden] {
+  display: none;
+}
+
+.hero-film {
+  display: grid;
+  justify-items: center;
+  gap: .85rem;
+}
+
+.film-stage {
+  width: min(100%, 58rem, 110svh);
+  aspect-ratio: 16 / 9;
+  background: white;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.film-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.film-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.45rem, 1.25vw, 1rem);
+  width: min(100%, 36rem);
+  font-size: .9rem;
+  font-weight: 550;
+  color: var(--text);
+}
+
+.film-controls button {
+  min-height: 2.75rem;
+  padding-inline: .2rem;
+  white-space: nowrap;
+}
+
+.film-controls button:hover,
+.film-controls button[aria-pressed=true] {
+  color: var(--pine);
+}
+
+.film-progress {
+  min-width: 2.5rem;
+  flex: 1;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+  .film-stage {
+    border-radius: .75rem;
+  }
+  .film-controls {
+    font-size: .8rem;
+  }
+}

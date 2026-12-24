@@ -1,113 +1,137 @@
 "use strict";
 
-// The original hero reserves its exact layout throughout the one-shot film.
-// Animations illustrate the workflow using the brand mark; the tour below
-// remains the interactive demonstration of the product itself.
 const heroMotion = matchMedia("(prefers-reduced-motion: reduce)");
-if (!heroMotion.matches) document.documentElement.classList.add("hero-film-pending");
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.documentElement.classList.remove("hero-film-pending");
+if (!heroMotion.matches) {
   const presentation = document.querySelector("#hero-presentation");
   const film = presentation.querySelector(".hero-film");
-  const copy = film.querySelector(".film-copy");
-  const title = copy.querySelector(".film-title");
-  const description = copy.querySelector(".film-description");
-  const pauseButton = film.querySelector(".film-pause");
-  const skipButton = film.querySelector(".film-skip");
-  const progress = film.querySelector(".film-progress span");
-  const motion = heroMotion;
-  const scenes = [
-    {id: "share", title: "Share a live chat.", description: "Invite a collaborator. Both of you prompt the same agent."},
-    {id: "move", title: "Take your conversation with you.", description: "Continue the same chat and its history on another computer."},
-    {id: "parallel", title: "Work together, in parallel.", description: "Delegate code, tests and docs to separate agents, then bring the results together."}
-  ];
-  const sceneDuration = 10000;
-  const duration = scenes.length * sceneDuration;
+  const stage = film.querySelector(".film-stage");
+  const pause = film.querySelector(".film-pause");
+  const sound = film.querySelector(".film-sound");
+  const progress = film.querySelector(".film-progress");
+  const duration = Number(progress.max);
+  let animation, frame, lastTime, audio, track, source;
   let elapsed = 0;
-  let previous = null;
-  let sceneIndex = -1;
   let paused = false;
   let finished = false;
-  let frame;
 
-  function selectScene(index) {
-    const scene = scenes[index];
-    film.dataset.scene = scene.id;
-    title.textContent = scene.title;
-    description.textContent = scene.description;
-    // Restart the caption's animation alongside each new illustrated scene.
-    copy.getAnimations().forEach(animation => { animation.currentTime = 0; });
-    sceneIndex = index;
+  function stopSound() {
+    if (!source) return;
+    source.stop();
+    source.disconnect();
+    source = null;
+  }
+
+  function syncSound() {
+    stopSound();
+    if (!track || !running() || sound.getAttribute("aria-pressed") !== "true") return;
+    source = audio.createBufferSource();
+    source.buffer = track;
+    source.connect(audio.destination);
+    source.start(0, elapsed);
+  }
+
+  function running() {
+    return !paused && !finished && !document.hidden;
   }
 
   function finish() {
     if (finished) return;
     finished = true;
     cancelAnimationFrame(frame);
-    presentation.classList.remove("is-playing");
-    presentation.classList.add("is-ending");
+    stopSound();
+    if (audio) audio.close();
     if (film.contains(document.activeElement)) document.querySelector("#try-terminal").focus();
-    film.inert = true;
-    window.setTimeout(() => { film.hidden = true; }, motion.matches ? 0 : 850);
+    film.hidden = true;
+    presentation.classList.remove("is-playing");
+    document.querySelector(".hero-still").inert = false;
+    animation?.release();
+    stage.replaceChildren();
+    document.removeEventListener("visibilitychange", syncMotion);
+    heroMotion.removeEventListener("change", finish);
   }
 
-  const workers = Array.from(film.querySelectorAll(".fork-worker"), worker => {
-    const route = document.getElementById(worker.dataset.route);
-    const signal = film.querySelector(`.fork-out[href="#${route.id}"]`);
-    return {worker, route, signal, length: route.getTotalLength()};
-  });
-
-  function moveWorkers(time) {
-    // Retrace each branch, keeping the orange line attached to its bubble.
-    const t = Math.max(0, Math.min(1, (time - .18) / .24, (.82 - time) / .22));
-    const progress = t * t * (3 - 2 * t);
-    for (const {worker, route, signal, length} of workers) {
-      const {x, y} = route.getPointAtLength(progress * length);
-      worker.setAttribute("transform", `translate(${x} ${y}) scale(${.35 + .65 * progress})`);
-      worker.setAttribute("opacity", Math.min(1, progress * 8));
-      signal.setAttribute("stroke-dashoffset", 100 * (1 - progress));
-    }
+  function draw() {
+    animation.paint(elapsed);
+    progress.value = elapsed;
+    progress.setAttribute("aria-valuetext", Math.floor(elapsed) + " of " + duration + " seconds");
   }
 
   function tick(now) {
-    if (previous !== null) elapsed += now - previous;
-    previous = now;
-    if (elapsed >= duration) {
-      finish();
-      return;
-    }
-    const next = Math.floor(elapsed / sceneDuration);
-    if (next !== sceneIndex) selectScene(next);
-    if (scenes[next].id === "parallel") moveWorkers(elapsed / sceneDuration - next);
-    progress.style.transform = `scaleX(${elapsed / duration})`;
+    elapsed += Math.max(0, now - lastTime) / 1000;
+    lastTime = now;
+    if (elapsed >= duration) return finish();
+    draw();
     frame = requestAnimationFrame(tick);
   }
 
   function syncMotion() {
-    if (finished) return;
-    if (motion.matches) {
-      finish();
-      return;
-    }
-    const stopped = paused || document.hidden;
-    film.classList.toggle("is-paused", stopped);
     cancelAnimationFrame(frame);
-    previous = null;
-    if (!stopped) frame = requestAnimationFrame(tick);
+    syncSound();
+    if (!running()) return;
+    lastTime = performance.now();
+    frame = requestAnimationFrame(tick);
   }
 
-  if (motion.matches) return;
-  selectScene(0);
-  film.hidden = false;
-  presentation.classList.add("is-playing");
-  pauseButton.addEventListener("click", () => {
+  pause.addEventListener("click", () => {
     paused = !paused;
-    pauseButton.textContent = paused ? "Resume" : "Pause";
+    pause.textContent = paused ? "Resume" : "Pause";
     syncMotion();
   });
-  skipButton.addEventListener("click", finish);
-  motion.addEventListener("change", syncMotion);
+  progress.addEventListener("input", () => {
+    elapsed = Number(progress.value);
+    if (elapsed >= duration) return finish();
+    draw();
+    syncMotion();
+  });
+  film.querySelector(".film-skip").addEventListener("click", finish);
+  heroMotion.addEventListener("change", finish);
   document.addEventListener("visibilitychange", syncMotion);
-  syncMotion();
-}, {once: true});
+
+  // The static publishing manifest allows scripts and fonts. Load the encoded
+  // score only after a gesture and keep the visual clock independent of audio.
+  sound.addEventListener("click", async () => {
+    const enabled = sound.getAttribute("aria-pressed") !== "true";
+    sound.setAttribute("aria-pressed", String(enabled));
+    sound.textContent = enabled ? "Sound off" : "Sound on";
+    if (!enabled) return stopSound();
+    try {
+      audio ??= new AudioContext();
+      await audio.resume();
+      if (!track) {
+        const { default: encoded } = await import("./hero-sound.js?v=2");
+        if (finished) return;
+        const bytes = new Uint8Array(encoded.length / 2);
+        for (let i = 0; i < bytes.length; i++) {
+          bytes[i] = parseInt(encoded.slice(2 * i, 2 * i + 2), 16);
+        }
+        track = await audio.decodeAudioData(bytes.buffer);
+      }
+      syncSound();
+    } catch (error) {
+      sound.textContent = "Sound unavailable";
+      sound.disabled = true;
+      console.error("Could not play the nah intro soundtrack from hero-sound.js", error);
+    }
+  });
+
+  async function start() {
+    try {
+      const [player] = await Promise.all([
+        import("./connected-conversations-film.js?v=2"),
+        document.fonts.load("850 96px Geist")
+      ]);
+      if (finished) return;
+      animation = player.createAnimation();
+      stage.append(animation.canvas);
+      draw();
+      document.querySelector(".hero-still").inert = true;
+      film.hidden = false;
+      presentation.classList.add("is-playing");
+      syncMotion();
+    } catch (error) {
+      finish();
+      console.error("Could not load the nah intro from connected-conversations-film.js", error);
+    }
+  }
+  start();
+}

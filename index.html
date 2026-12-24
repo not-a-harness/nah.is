@@ -10,10 +10,12 @@
   <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./guide.css?v=11">
   <link rel="stylesheet" href="./tour.css?v=5">
-  <link rel="stylesheet" href="./hero-film.css?v=3">
-  <script src="./hero-film.js?v=4"></script>
+  <link rel="stylesheet" href="./hero-film.css?v=4">
+  <script defer src="./hero-film.js?v=7"></script>
   <script defer src="./tour.js?v=11"></script>
   <script defer src="./guide.js?v=6"></script>
+  <link rel="stylesheet" href="./connected-conversations.css">
+  <script type="module" src="./connected-conversations.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -124,88 +126,17 @@ SOFTWARE.
         <p class="dek">NAH finds the right project and computer. Work from anywhere and invite a collaborator into the live session.</p>
           </div>
           <div class="hero-film" hidden>
-            <svg class="hero-film-art" viewBox="0 0 640 218" aria-hidden="true">
-              <g class="film-scene film-share" data-scene="share">
-                <path class="film-track" d="M190 103H450"/>
-                <path class="film-signal share-signal" d="M190 103H450" pathLength="100"/>
-                <g class="share-host">
-                  <use href="#nah-icon" x="94" y="53" width="100" height="102"/>
-                  <text x="144" y="184">You</text>
-                </g>
-                <g class="share-guest">
-                  <use href="#nah-icon" x="446" y="53" width="100" height="102"/>
-                  <text x="496" y="184">Collaborator</text>
-                </g>
-                <g class="share-session">
-                  <rect x="250" y="79" width="140" height="48" rx="24"/>
-                  <text x="320" y="104">Live chat</text>
-                </g>
-                <circle class="share-packet" cx="194" cy="103" r="5"/>
-                <circle class="share-reply" cx="446" cy="103" r="5"/>
-              </g>
-              <g class="film-scene film-move" data-scene="move">
-                <path class="film-track" d="M202 96H438"/>
-                <path class="film-signal move-signal" d="M202 96H438" pathLength="100"/>
-                <rect class="move-origin" x="86" y="34" width="116" height="124" rx="18"/>
-                <rect class="move-destination" x="438" y="34" width="116" height="124" rx="18"/>
-                <text x="144" y="184">Desktop</text>
-                <text x="496" y="184">Laptop</text>
-                <g class="move-traveler">
-                  <use href="#nah-icon" x="94" y="44" width="100" height="102"/>
-                </g>
-                <g class="move-history">
-                  <rect x="236" y="70" width="168" height="48" rx="24"/>
-                  <text x="320" y="95">Same history</text>
-                </g>
-              </g>
-              <g class="film-scene film-parallel" data-scene="parallel">
-                <defs><path id="fork-code" d="M320 66V92Q320 106 306 106H158Q144 106 144 120V153" pathLength="100"/></defs>
-                <use class="fork-track" href="#fork-code"/>
-                <use class="fork-out" href="#fork-code"/>
-                <defs><path id="fork-test" d="M320 66V153" pathLength="100"/></defs>
-                <use class="fork-track" href="#fork-test"/>
-                <use class="fork-out" href="#fork-test"/>
-                <defs><path id="fork-docs" d="M320 66V92Q320 106 334 106H482Q496 106 496 120V153" pathLength="100"/></defs>
-                <use class="fork-track" href="#fork-docs"/>
-                <use class="fork-out" href="#fork-docs"/>
-                <g class="fork-parent">
-                  <use href="#nah-icon" x="290" y="4" width="60" height="61"/>
-                </g>
-                <g class="fork-worker" data-route="fork-code">
-                  <rect x="-28" y="-29" width="56" height="24" rx="7" fill="var(--paper)"/>
-                  <use href="#nah-icon" x="-28" y="-29" width="56" height="57"/>
-                </g>
-                <g class="fork-worker" data-route="fork-test">
-                  <rect x="-28" y="-29" width="56" height="24" rx="7" fill="var(--paper)"/>
-                  <use href="#nah-icon" x="-28" y="-29" width="56" height="57"/>
-                </g>
-                <g class="fork-worker" data-route="fork-docs">
-                  <rect x="-28" y="-29" width="56" height="24" rx="7" fill="var(--paper)"/>
-                  <use href="#nah-icon" x="-28" y="-29" width="56" height="57"/>
-                </g>
-                <g class="fork-labels">
-                  <text x="144" y="205">Code</text>
-                  <text x="320" y="205">Tests</text>
-                  <text x="496" y="205">Docs</text>
-                </g>
-                <g class="fork-result">
-                  <rect x="238" y="124" width="164" height="48" rx="24"/>
-                  <text x="320" y="149">One result</text>
-                </g>
-              </g>
-            </svg>
-            <div class="film-copy" aria-hidden="true">
-              <p class="film-title"></p>
-              <p class="film-description"></p>
-            </div>
+            <div class="film-stage" role="img" aria-label="nah starts a project by voice, meets other nah characters, moves a chat between computers and shares it with a guest."></div>
             <div class="film-controls" role="group" aria-label="Intro animation controls">
               <button type="button" class="film-pause">Pause</button>
-              <span class="film-progress" aria-hidden="true"><span></span></span>
+              <button type="button" class="film-sound" aria-pressed="false">Sound on</button>
+              <input class="film-progress" aria-label="Animation position" type="range" min="0" max="84" step="0.1" value="0">
               <button type="button" class="film-skip">Skip intro</button>
             </div>
           </div>
         </div>
         <a class="primary" id="try-terminal" href="#walkthrough">Try the demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+        <a class="film-link" href="#connected-conversations">Watch the film</a>
         <p class="project-status"><strong>In active development.</strong> NAH is currently in private use.</p>
       </div>
       <div class="stage">
@@ -518,6 +449,25 @@ SOFTWARE.
         <noscript>The tour needs JavaScript. You can still explore the features below.</noscript>
       </div>
       </div>
+    </section>
+    <section class="wrap connected-film" id="connected-conversations" aria-labelledby="connected-conversations-title">
+      <h2 id="connected-conversations-title">Connected conversations</h2>
+      <p class="connected-film-description">See how nah routes work, connects your machines, and brings a collaborator into the conversation.</p>
+      <div class="connected-film-player">
+        <div class="connected-film-stage">
+          <div class="connected-film-cover" aria-hidden="true">
+            <img src="./nah.svg" alt="" width="210" height="84" loading="lazy">
+          </div>
+        </div>
+        <div class="connected-film-controls" role="group" aria-label="Film playback">
+          <button type="button" class="connected-film-play">Play film</button>
+          <span class="connected-film-time" aria-hidden="true">0:00</span>
+          <input type="range" min="0" max="84" step="0.1" value="0" aria-label="Film position" aria-valuetext="0:00 of 1:24" disabled>
+          <span aria-hidden="true">1:24</span>
+          <button type="button" class="connected-film-full" hidden>Full screen</button>
+        </div>
+      </div>
+      <p class="connected-film-status" role="status"></p>
     </section>
     <article class="wrap book" id="collaboration" aria-labelledby="meat-proxy">
       <section>
